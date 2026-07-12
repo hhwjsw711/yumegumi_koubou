@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">夢組工房</title>
+  <desc id="desc">家と吹き出しの中に、設計図と椅子のラフ図を載せた夢組工房のアイコン</desc>
+  <defs>
+    <linearGradient id="bubbleStroke" x1="18" y1="112" x2="112" y2="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4c8dd2"/>
+      <stop offset="1" stop-color="#7eaee4"/>
+    </linearGradient>
+    <linearGradient id="houseStroke" x1="24" y1="22" x2="96" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e6c589"/>
+      <stop offset="1" stop-color="#cfa15c"/>
+    </linearGradient>
+    <linearGradient id="tableWood" x1="30" y1="67" x2="93" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#d3a46a"/>
+      <stop offset="1" stop-color="#ba8346"/>
+    </linearGradient>
+  </defs>
+
+  <path
+    d="M28 38H95C105.49 38 114 46.51 114 57V87C114 97.49 105.49 106 95 106H55L39 118V106H28C17.51 106 9 97.49 9 87V57C9 46.51 17.51 38 28 38Z"
+    fill="#ffffff"
+    stroke="url(#bubbleStroke)"
+    stroke-width="7"
+    stroke-linejoin="round"
+  />
+
+  <path
+    d="M30 57V43L64 18L98 43V88"
+    fill="none"
+    stroke="url(#houseStroke)"
+    stroke-width="8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <g transform="translate(24 31)">
+    <rect x="18" y="37" width="46" height="8" rx="1.8" fill="url(#tableWood)"/>
+    <rect x="21" y="45" width="4" height="17" rx="1.2" fill="#c89358"/>
+    <rect x="57" y="45" width="4" height="17" rx="1.2" fill="#c89358"/>
+    <rect x="31" y="45" width="20" height="4.5" rx="1" fill="#d8b07b"/>
+
+    <path
+      d="M8 32C6 27 6.4 23 8.6 20.2C10.9 17.2 15.3 17 18 19.2C21 21.5 21.2 26 18.4 29L14.6 33L8 32Z"
+      fill="none"
+      stroke="#6f92b6"
+      stroke-width="2.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path d="M19.5 24H28.5" stroke="#6f92b6" stroke-width="2.5" stroke-linecap="round"/>
+
+    <g transform="translate(34 2)" fill="none" stroke="#6d8db0" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="0" y="0" width="20" height="28" rx="1.8"/>
+      <path d="M0 7H20"/>
+      <path d="M4 10V24"/>
+      <path d="M8 10V24"/>
+      <path d="M12 10V24"/>
+      <path d="M16 10V24"/>
+      <path d="M3 -3H17"/>
+      <path d="M4 28V35"/>
+      <path d="M16 28V35"/>
+      <path d="M4 35H16"/>
+    </g>
+
+    <g transform="translate(26 28)" stroke="#7b99bc" stroke-width="1.45" fill="none" opacity="0.95">
+      <rect x="0" y="0" width="15" height="9.5"/>
+      <path d="M3 11.5V20"/>
+      <path d="M12 11.5V20"/>
+      <path d="M0 15.5H15"/>
+      <path d="M20 4H31"/>
+      <path d="M20 8H35"/>
+      <path d="M20 12H29"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">ユーザーアイコン</title>
+  <defs>
+    <linearGradient id="userBg" x1="20" y1="12" x2="112" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8fb6f2"/>
+      <stop offset="1" stop-color="#4b82ef"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="34" fill="url(#userBg)"/>
+  <circle cx="64" cy="46" r="20" fill="#ffffff"/>
+  <path
+    d="M30 101C30 84.43 43.43 71 60 71H68C84.57 71 98 84.43 98 101V104H30V101Z"
+    fill="#ffffff"
+  />
+</svg>
