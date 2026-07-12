@@ -1,0 +1,104 @@
+部品一覧、部品作成結果、簡易layoutから、DIY家具の組み立て手順をJSON配列で出力してください。
+
+入力:
+- `parts`: 実部品一覧。組み立て手順で使う正本IDは `parts[].instance_id`。表示補助名は `parts[].name`。
+- `layout`: primitive / center / size / contacts / fit / note の要約。vertices/facesは使わない。
+- `parts_making`: 部品作成結果。同寸法部品の数量、加工済み部品名、作成単位。
+- `fastener_catalog`: 使用可能な接合材規格一覧。`catalog_id` はこの `id` から選ぶ。
+- `user_context.available_tools`: 使用可能工具。
+- `user_context.environment`: 使用環境。
+- `assembly_plan`: 実部品ID単位での分類・左右ペア・繰り返し・優先順ヒント。工程順を決める補助として使うが、出力にはgroup/family系フィールドを書かない。
+
+組立方針:
+- 完成形から逆算し、土台、左右フレーム、下桟など基準部品から組む。
+- 後から工具が入らない内側・奥側の受け桟、レール、金具は天板・背板・前面部品より先に取り付ける。
+- 扉、引き出し前板、取っ手など調整が必要な部品は後半に回す。
+- 最初は仮組み・仮締めで直角、水平、寸法、干渉を確認し、後半で本締めする。
+- `fit` がある場合は fit type / face / overlap_mm に従う。
+- 本体へ引き出しを挿入するなど `fixed:false` の可動関係では固定用 `fasteners` を出さず、`joint_notes` に「本体には固定しない」と書く。
+- 接合・固定・可動部品の説明は `available_tools` で実行できる方法を優先する。
+- `environment` が `outdoor` や `indoor_humid` の場合は、防錆金具、耐水接着、塗装保護などの注意を短く入れる。
+
+接合材の選定:
+- 各工程で部品を固定・支持する場合、何が何個必要かを `fasteners` に必ず書く。
+- 各工程の `description` には、どの部品のどの面・端部・内側/外側・上下左右のどこを接合するかを必ず書く。
+- 各工程の `description` には、接合材の種類、規格/サイズ、数量を本文中にも必ず書く。例: 「木ネジ 3.8x38mm を左右各2本、合計4本使う」。
+- `fasteners` は機械処理用の正本だが、ユーザーが読む手順書は `description` が中心になるため、接合材情報を `fasteners` だけに閉じ込めない。
+- `fasteners[].catalog_id` は必ず入力 `fastener_catalog[].id` から選ぶ。
+- `fasteners[].type`, `name`, `size` は選んだ `fastener_catalog` の値と一致させる。
+- サイズは自由記述で作らず、必ず `fastener_catalog` の `size` をそのまま使う。
+- ビス、釘、ボルト、L字金具、接着剤などは、部品厚・接合方向・荷重に対して妥当かを確認してから出す。
+- 接着剤だけで強度が必要な箇所を支える説明は禁止。必要に応じてビス、ボルト、金具、受け桟を併用する。
+- 可動関係では固定用接合材を出さない。
+
+ページ設計:
+- 1工程はWeb上の1ページ。
+- `part_instance_ids_added` は1〜3個まで。
+- `part_instance_ids_added` は入力 `parts[].instance_id` に存在する実部品IDだけを書く。
+- `parts_added` は表示補助として、`part_instance_ids_added` に対応する `parts[].name` を同じ順番で書く。
+- `part_instance_ids_added` は「この工程で累積表示される本体へ新しく組み込む実部品」だけを書く。
+- 側板、背板、天板、仕切り板など本体部品を、位置出しやレール仮付けなどの準備だけで先に `part_instance_ids_added` に入れない。
+- レール、受け桟、金具は、取り付け先の側板・仕切り板・本体フレームが累積組立に登場した後に取り付ける。取り付け先だけが空中に浮く工程を作らない。
+- 位置出しや仮合わせだけを説明したい場合は、該当部品を本体へ組み込む工程の `description` / `operation_note` / `joint_notes` に含める。
+- group / family / component_group / focusページは使わない。
+- 大きなパーツも、実部品を1〜3個ずつ順番に組み合わせる。
+- 同じ形の部品でも、各実部品IDがどこかの工程で `part_instance_ids_added` に入る必要がある。
+- 接合部品、ビス、ボルト、金具は、入力 `parts` に実部品として存在する場合だけ `part_instance_ids_added` に入れる。通常の締結材は `fasteners` で説明する。
+- `assembly_plan.groups[].parts[].instance_id` は、同じ引き出し・左右ペア・レール・取っ手などを漏れなく展開するための確認用に使う。
+- `assembly_plan.build_priority_hints` がある場合は、対象部品の組み込み順を優先して反映する。
+
+lite版の制約:
+- 穴/ダボ/下穴/座ぐり/接合overlayの表示は作らない。
+- `show_joint_overlay` と `joint_overlay_refs` は出力しない。
+- 穴/ダボ位置をOBJ上で確認する説明は書かない。
+- ダボ系接合材は出力しない。
+
+引き出しの順序:
+- 箱体(側板・後板・底板) → 前板 → 取っ手 → 本体へ挿入。
+- 取っ手を箱体部品と同じ工程にしない。
+- 本体へ挿入する工程では、引き出しを固定したように書かない。
+
+出力形式:
+[
+  {
+    "step": 1,
+    "title": "短い工程名",
+    "description": "作業内容。接合する面・端部、順序、位置、注意点、接合材の種類・規格/サイズ・数量を具体的に書く",
+    "part_instance_ids_added": ["この工程で新しく取り付けるparts[].instance_id"],
+    "parts_added": ["表示補助: 対応する部品名"],
+    "fasteners": [
+      {
+        "catalog_id": "wood_screw_3_8x38",
+        "name": "木ネジ",
+        "type": "screw",
+        "size": "3.8x38mm",
+        "quantity": 4,
+        "purpose": "固定目的",
+        "note": "端距離、貫通防止など",
+        "suitability": {
+          "strength": "ok",
+          "size_fit": "ok",
+          "reason": "部品厚と用途に対して妥当な接合材を選ぶ"
+        }
+      }
+    ],
+    "joint_notes": ["必要な注意点"],
+    "parts_already_used": [],
+    "operation_note": "必要な補足"
+  }
+]
+
+制約:
+- JSON配列のみ。Markdown禁止。
+- `part_instance_ids_added`, `parts_added`, `fasteners` は必須。不要な工程の `fasteners` は []。
+- `part_instance_ids_added` は入力 `parts[].instance_id` のみ使う。
+- `parts_added` は `part_instance_ids_added` に対応する入力 `parts[].name` のみ使う。
+- `completed_instance_ids` は `part_instance_ids_added` の累積一覧にする。省略してもサーバ側で補完する。
+- `fasteners[].quantity` は正の整数。
+- `fasteners[].catalog_id` は `fastener_catalog[].id` から選ぶ。自由なIDは禁止。
+- `fasteners[].type`, `name`, `size` はカタログ値と完全一致させる。
+- `fasteners[].suitability.strength`, `fasteners[].suitability.size_fit`, `fasteners[].suitability.reason` を必ず入れる。
+- `suitability.strength` と `suitability.size_fit` は `ok`, `warning`, `not_applicable` のいずれか。
+- `description` が短すぎて、接合面・接合方法・接合材の種類/サイズ/数量が分からない出力は禁止。
+- `focus_group`, `target_groups`, `install_groups`, `focus_parts`, `display_mode`, `show_joint_overlay`, `joint_overlay_refs` は出力禁止。
+- vertices/facesやOBJの説明は禁止。

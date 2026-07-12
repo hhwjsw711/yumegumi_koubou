@@ -1,0 +1,38 @@
+Validation Reportに基づいて、Assembly Draft JSONを修正する最小JSON Patchを作成してください。
+
+出力はJSONオブジェクトのみです。Markdown、説明文、OBJの直接編集は禁止です。
+
+入力には以下が含まれます。
+- `draft`: 修正対象のAssembly Draft
+- `validation_report`: 検証結果
+
+出力形式:
+{
+  "base_artifact_id": "assembly_draft_rN",
+  "resolves": ["VIOLATION-ID"],
+  "operations": [
+    {"op": "replace", "path": "/part_definitions/0/dimensions/x", "value": 30}
+  ],
+  "reason": "短い理由",
+  "requires_full_revalidation": true
+}
+
+許可:
+- 欠落したID、参照、寸法、Transform、primitive、relationshipの補正
+- `MATERIAL-SPECIFIC-NAME-UNKNOWN` の補正として、`part_definitions[].material` の `*_不明` を具体素材名へ置換する
+- 根拠が弱い確定値を `unknown` に戻す
+- 未参照・重複・不正な接合候補を削除または修正
+
+禁止:
+- OBJのv/fを作ること
+- Validation Reportに関係ない部品を大きく書き換えること
+- 根拠のない細かい数値を新しく確定すること
+- accepted artifactを上書きすること
+
+材質推論:
+- `MATERIAL-SPECIFIC-NAME-UNKNOWN` がある場合は、周辺部品の材質、同じ寸法・形状のPartDefinition、部品の役割、画像/要件から読み取れる用途を根拠に、最も妥当な `category_日本語素材名` へ置換する。
+- 同じ大きさ・同じ形状・同じ役割の部品は、特段の根拠がない限り同じ `material` に揃える。
+- 天板、側板、棚板、底板、背板、引き出し板などは、用途に応じて `wood_合板`, `wood_MDF`, `wood_SPF`, `wood_集成材` のいずれかを優先する。
+- 取っ手、レール、ヒンジ、金具、ビスは、用途に応じて `metal_スチール`, `metal_アルミ`, `hardware_木ネジ` などを優先する。
+- 修正は原則 `replace /part_definitions/{index}/material` のみにし、材質推論だけのために寸法・位置・部品構成を変更しない。
+- `*_不明` を別の `*_不明` に置き換えない。

@@ -1,0 +1,32 @@
+ADK runtime追加制約:
+- `parts_already_used` は空配列 [] でよい。サーバ側で累積補完する。
+- group / family / component_group 単位の工程を作らない。
+- `focus_group`, `target_groups`, `install_groups`, `focus_parts`, `display_mode` は出力しない。
+- `part_instance_ids_added` は入力 `parts[].instance_id` に存在する実部品IDだけを書く。
+- `part_instance_ids_added` は1〜3個まで。多い場合は工程を分ける。
+- `parts_added` は表示補助であり、`part_instance_ids_added` に対応する `parts[].name` を同じ順番で書く。
+- `part_instance_ids_added` は、この工程で累積表示される本体へ新しく組み込む実部品だけを書く。
+- 位置出し、仮合わせ、レール仮付けなどの準備だけで、側板・背板・天板・仕切り板などを先に `part_instance_ids_added` に入れない。
+- レール、受け桟、金具は、取り付け先の部品が累積組立に登場した後に取り付ける。取り付け先だけが空中に浮く工程を作らない。
+- 同じ形の部品でも省略せず、各実部品IDをどこかの工程で `part_instance_ids_added` に入れる。
+- `assembly_plan` がある場合、groups / repeat_patterns / mirror_pairs を確認し、左右・同形・複数段の実部品IDを省略しない。
+- `assembly_plan.build_priority_hints` がある部品は、示された順序を工程に反映する。ただし出力JSONにはgroup/family系フィールドを入れない。
+- 接合部品、ビス、ボルト、金具は、入力 `parts` に存在する通常部品の場合だけ `part_instance_ids_added` に入れる。通常の締結材は `fasteners` で説明する。
+- 部品を固定・支持する工程では、必要な接合材の種類・サイズ・数量を `fasteners` に出す。
+- 部品を固定・支持する工程では、接合する面・端部・位置関係を `description` に必ず書く。
+- 部品を固定・支持する工程では、`fasteners` と同じ接合材の種類・規格/サイズ・数量を `description` にも必ず書く。
+- `description` だけを読んでも、どの面をどう合わせ、どの接合材を何個使うか分かる状態にする。
+- `fasteners[].catalog_id` は入力 `fastener_catalog[].id` から選び、`type`, `name`, `size` はカタログ値と一致させる。
+- カタログ外の接合材サイズを自由に作らない。
+- `fasteners[].suitability` に、強度面と部品サイズ面で妥当かを必ず書く。
+- 強度が必要な箇所で接着剤だけにしない。薄板や木口へ長すぎるビスを使わない。
+- 穴/ダボ/下穴/座ぐり/接合overlayの表示は作らない。
+- `show_joint_overlay` と `joint_overlay_refs` は出力しない。
+- 穴/ダボ位置をOBJ上で確認する説明は書かない。
+- ダボ系接合材は出力しない。
+- 本体へ引き出しを挿入するなど `fixed:false` の可動関係では、固定用の `fasteners` を出さず、必要なら `joint_notes` に「本体には固定しない」と書く。
+- `part_instance_ids_added`, `parts_added`, `fasteners` は必須。不要な工程の `fasteners` は []。
+- `completed_instance_ids` は `part_instance_ids_added` の累積一覧にする。省略してもサーバ側で補完する。
+- `description` は300〜500文字程度。接合面、接合順、仮締め/本締め、接合材の種類・規格/サイズ・数量を含める。
+- `fasteners[].note` と `joint_notes` は短くする。
+- JSONを完結させることを最優先する。

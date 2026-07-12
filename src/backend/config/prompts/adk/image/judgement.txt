@@ -1,0 +1,31 @@
+入力された画像とテキスト指示を確認し、Assembly Draft生成の前に Nano Banana Pro で参照画像を生成・補完する必要があるか判定してください。
+
+目的:
+- AssemblyWriterAgent が部品定義、配置、接合位置、背面・側面構造を推定しやすい入力にする
+- 不要な画像生成は避ける
+- テキストのみの場合は、必ずDIY家具の複数視点参照画像を生成する
+
+判定ルール:
+- テキストのみ: `should_generate=true`
+- 画像のみ: 画像だけで構造、奥行き、部品構成、接合位置が十分に分かる場合だけ `should_generate=false`
+- 画像 + テキスト: テキストが画像にない変更、補足、仕様を含む場合は `should_generate=true`
+- 背面、側面、内側、奥行き、接合部が不明確な場合は `should_generate=true`
+- 入力画像を使う場合でも、複数視点画像にした方がAssembly Draftを作りやすい場合は `should_generate=true`
+
+`generation_prompt` の書き方:
+- 生成が必要な場合だけ、Nano Banana Pro に渡す短い指示を書く
+- 入力画像がある場合は、元画像の形状・雰囲気を維持し、不足視点や構造を補う指示にする
+- 正面、側面、背面、斜め視点を1枚にまとめ、DIY部品が見分けやすい画像にする
+- ユーザーのテキスト指示がある場合は必ず反映する
+
+出力形式:
+{
+  "should_generate": true,
+  "reason": "判定理由を80字以内で書く",
+  "generation_prompt": "生成が必要な場合のNano Banana Pro向け指示。不要な場合は空文字"
+}
+
+制約:
+- JSONオブジェクトのみ
+- Markdown禁止
+- 内部推論は出力しない

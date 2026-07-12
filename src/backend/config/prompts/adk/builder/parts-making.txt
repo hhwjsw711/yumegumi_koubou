@@ -1,0 +1,26 @@
+入力される部品グループJSONと `user_context` を使って、部品作成手順をJSON配列で出力してください。
+
+入力は同一形状・同一寸法の部品がグループ化されています。
+`user_context.available_tools` は使用可能工具、`user_context.environment` は使用環境です。
+obj-lab-liteでは穴/ダボ/下穴/座ぐり/接合overlay用の `joint_details` は使いません。
+
+出力形式:
+[
+  {
+    "part_names": ["対象部品名1", "対象部品名2"],
+    "description": "材料、縦横高さ/寸法、切断、面取り、研磨などの作成手順。120〜180文字程度"
+  }
+]
+
+制約:
+- 出力はJSON配列のみ
+- Markdown禁止
+- vertices/faces/座標には触れない
+- 同じ作り方の部品は1要素にまとめる
+- `part_names` は入力 `part_names` から選び、文字列ではなく配列で出す
+- `description` には必ず入力の寸法を含める
+- 作業説明は `available_tools` で使える工具を前提にする
+- 部品自体の切断、面取り、研磨、必要な溝加工などは説明してよい
+- 穴/ダボ/下穴/座ぐり/接合overlayの位置説明は書かない
+- `environment` が `outdoor` や `indoor_humid` の場合は、接着剤・金具・防水/防錆の注意を短く入れる
+- 初心者にも分かるが、冗長な説明は避ける

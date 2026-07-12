@@ -1,0 +1,6 @@
+ADK runtime追加制約:
+- 引き出しを「構成一式」だけで終わらせない。OBJ表示用に前板、左右側板、後板、底板、取っ手を個別部品として出す。
+- component_group, component_role, repeat_index は出力しない。同じ部品の組み合わせ検知と手順最適化はAssemblyAgent側で行う。
+- トークン削減のため、shape_noteは40字以内にする。
+- adjacentは主要接合先だけ最大4件。
+- buildStepsや長い説明文は出力しない。

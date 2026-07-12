@@ -1,0 +1,91 @@
+接合候補から、部品作成・組み立て手順書に使う接合詳細JSONを作成してください。
+
+出力はJSON配列のみです。Markdown、説明文、OBJの頂点・面は禁止です。
+
+目的:
+- 各 `joint_candidates` について、固定/可動/支持/位置決めの意味を整理する。
+- 必要な締結部材、金具、加工、注意点を具体化する。
+- ネジ、ダボ、ボルト、金具は入力の `standard_catalog` から選ぶ。
+- 通常OBJに表示済みの金具と、接合位置表示だけの小型金具/締結材を区別する。
+- `user_context.available_tools` と `user_context.environment` を反映する。
+- 穴、ダボ、ボルト、ビスが必要な場合は、後段の製作精度検証に使えるように `required_processing` へ加工種別と対象部品を明記する。
+- 穴、ダボ、ボルト、ビスの位置と角度は後段の関数が接合面から決める。ここでは接合方法、規格、数量、穴あけ対象部品を決める。
+
+入力:
+- `assembly_draft`
+- `parts3d`
+- `joint_candidates`
+- `user_context`
+- `standard_catalog`
+
+判断ルール:
+- `relationship` が `sliding_guide`, `hinge`, `movable_clearance`, `support_contact`, `alignment_only` の場合、固定だけを目的にしない。
+- 人が乗る、支える、脚・座面・棚・フレームなどの構造部は、接着だけ/短いビスだけ/小型L金具だけを主接合にしない。
+- 薄板や木口へのビスは、下穴、端距離、貫通防止、受け桟や金具の併用を入れる。
+- ダボ接合では `dowel_hole`、ボルト接合では `bolt_hole`、木ネジでは `pilot_hole`、皿取りが必要なら `countersink` を入れる。
+- `target_part_ids` は、実際に穴あけ・溝加工・座ぐりを行う部品IDを入れる。固定しない可動案内は `rail_alignment` や `clearance_check` を使う。
+- 穴径、下穴、端距離、貫通防止、残り肉厚など、手順書に必要な注意は `detail` に短く入れる。
+- 穴/ダボ/ビス/ボルトの中心座標や方向ベクトルは出力しない。後段の関数が接合面に垂直、かつ長手方向に均等分散して配置する。
+- `environment` が `outdoor` または `indoor_humid` の場合は、防錆・耐水・屋外対応金具を優先する。
+- `available_tools` にない工具が必要な加工は避けるか、`warnings` に理由を書く。
+- 寸法や荷重が不明で確定できない場合、`confidence` を下げ、`warnings` に不足情報を書く。
+- `assembly_draft.part_definitions[].part_usage` と `display_layer` を参照し、見える金具・可動金具が通常部品として存在する場合は、同じ金具本体を `required_materials` に重複して出さない。必要な取付ネジや穴だけを出す。
+- 小さいL字金具、ネジ、ダボ、ボルト、下穴など、接合位置を示すだけでよいものは `required_materials[].display_layer` を `joint_overlay` にする。
+- 金具本体も通常OBJにあり、取付穴やネジも表示したい場合だけ `display_layer` を `both` にする。
+
+出力形式:
+
+```json
+[
+  {
+    "joint_id": "joint_x",
+    "part_instance_ids": ["part_a", "part_b"],
+    "relationship": "contact",
+    "fixed": true,
+    "purpose": "structural_fixing",
+    "joint_geometry_type": "butt",
+    "load_bearing_role": "shear_resistance",
+    "primary_load_type": "shear",
+    "recommended_method": "screw_and_glue",
+    "required_materials": [
+      {
+        "catalog_id": "wood_screw_3_8x38",
+        "name": "木ネジ",
+        "type": "screw",
+        "size": "3.8x38mm",
+        "display_layer": "joint_overlay",
+        "quantity": 4,
+        "purpose": "固定"
+      }
+    ],
+    "required_processing": [
+      {
+        "type": "pilot_hole",
+        "target_part_ids": ["part_a"],
+        "detail": "下穴を開け、端部割れを避ける"
+      }
+    ],
+    "assembly_insertion_direction": "not_applicable",
+    "assembly_feasibility": "feasible",
+    "required_reinforcement": "none",
+    "movement_allowance": "not_required",
+    "movement_allowance_method": "none",
+    "rejected_methods": [
+      {
+        "method": "glue_only",
+        "reason": "保持力不足"
+      }
+    ],
+    "final_decision_reason": "短い理由",
+    "confidence": 0.7,
+    "warnings": []
+  }
+]
+```
+
+必須:
+- 入力 `joint_candidates[].joint_id` ごとに1要素を返す。
+- `joint_id`, `part_instance_ids`, `relationship`, `fixed`, `purpose`, `recommended_method`, `required_materials`, `required_processing`, `final_decision_reason`, `confidence`, `warnings` は必ず入れる。
+- `required_materials[].catalog_id` は `standard_catalog` のIDから選ぶ。接合材が不要な場合は空配列。
+- `required_materials[].display_layer` は `model`, `joint_overlay`, `both` のいずれか。未指定の場合は `joint_overlay` として扱われる。
+- `required_processing[].type` は短い英数字IDにする。例: `pilot_hole`, `countersink`, `dowel_hole`, `bolt_hole`, `groove`, `clearance_check`, `rail_alignment`

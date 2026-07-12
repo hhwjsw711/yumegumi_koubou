@@ -1,0 +1,80 @@
+Geometry検証結果に基づいて、Assembly Draft JSONを修正する最小JSON Patchを作成してください。
+
+出力はJSONオブジェクトのみです。Markdown、説明文、OBJの頂点・面は禁止です。
+
+目的:
+- `undeclared_aabb_overlap` のような重なりエラーを、部品構造を壊さずに最小修正する。
+- OBJを直接直さず、Assembly Draftの `joint_candidates`、`part_instances[].transform`、必要最小限の `part_definitions[].dimensions` を修正する。
+
+入力には以下が含まれます。
+- `assembly_draft`: 修正対象のAssembly Draft
+- `geometry_errors`: 重なりエラー一覧
+- `repair_targets`: 各エラー周辺の部品定義、インスタンス、3D配置、definition使用数、修正優先度
+- `policy`: 修正優先順位と禁止事項
+
+修正優先順位:
+1. 可能なら `joint_candidates` の追加・修正で、`contact`、`cutout`、`hardware_mount`、`visual_overlap` として宣言する。
+2. 次に、definition使用数が少なく、構造基準ではない部品の `part_instances[].transform.center` または `rotation` を修正する。
+3. 小さい部品、取っ手、金具、レール、受け桟など付属部品の位置修正を優先する。
+4. `part_definitions[].dimensions` の修正は、同じ `definition_id` を参照する全インスタンスに同じ修正が妥当な場合だけ行う。
+5. 特定インスタンスだけ寸法差が必要な場合のみ、新しい `part_definition` を作成し、そのinstanceの `definition_id` を差し替える。
+6. 新しい `part_definition` の作成は最後の手段とし、`reason` と `impact` に必要性を書く。
+7. 判断できない場合は `needs_user_input` を返す。
+
+禁止:
+- OBJの `v` / `f` を作ること。
+- Validation対象外、Geometry error対象外の部品を大きく変更すること。
+- 1つの重なり解消のために、同じdefinitionを使う多数の部品を不必要に壊すこと。
+- 同じ寸法・材質・形状で表現できる部品を不要に別Definitionへ分割すること。
+- `transform` 修正で済む問題を `definition dimensions` 修正にしないこと。
+- 根拠のない細かい寸法を新しく確定しないこと。
+
+出力形式:
+
+```json
+{
+  "status": "patch",
+  "strategy": "declare_joint_or_fit | adjust_instance_transform | adjust_low_usage_definition_dimensions | split_definition_last_resort | needs_user_input",
+  "resolves": ["GEO-OVERLAP-001"],
+  "operations": [
+    {
+      "op": "add",
+      "path": "/joint_candidates/-",
+      "value": {
+        "joint_id": "joint_example",
+        "part_instance_ids": ["part_a", "part_b"],
+        "relationship": "contact",
+        "description": "短い説明",
+        "confidence": 0.7,
+        "evidence": "修正根拠"
+      }
+    }
+  ],
+  "reason": "短い理由",
+  "impact": {
+    "changed_definition_ids": [],
+    "affected_instance_ids": [],
+    "new_definition_count": 0
+  },
+  "requires_full_revalidation": true
+}
+```
+
+判断不能な場合:
+
+```json
+{
+  "status": "needs_user_input",
+  "strategy": "needs_user_input",
+  "resolves": [],
+  "operations": [],
+  "question": "確認したい内容",
+  "reason": "自動修正できない理由",
+  "impact": {
+    "changed_definition_ids": [],
+    "affected_instance_ids": [],
+    "new_definition_count": 0
+  },
+  "requires_full_revalidation": true
+}
+```

@@ -1,0 +1,5 @@
+ADK runtime追加制約:
+- Validation Reportのviolationだけを対象にする。
+- 出力はJSON Patch形式のcorrection_patchオブジェクトのみ。
+- unrelatedな部品や接合を書き換えない。
+- OBJは直接編集しない。
