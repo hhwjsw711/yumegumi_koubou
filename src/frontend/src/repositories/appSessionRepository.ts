@@ -30,11 +30,11 @@ function resolveConfiguredMode(): RepositoryMode {
 }
 
 function shouldUseBrowserOnlyMode() {
-  return configuredMode === "browser";
+  return configuredMode === "browser" || configuredMode === "dummy-api";
 }
 
 function shouldUseHttpOnlyMode() {
-  return configuredMode === "http" || configuredMode === "dummy-api";
+  return configuredMode === "http";
 }
 
 function shouldFallbackToBrowserMock(error: unknown) {
