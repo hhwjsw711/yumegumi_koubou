@@ -19,8 +19,8 @@ export function ModelHistoryPanel({
 }: ModelHistoryPanelProps) {
   return (
     <SectionCard
-      title="モデル履歴"
-      subtitle="過去の版へ戻す、比較する"
+      title="模型历史"
+      subtitle="回退到历史版本、对比版本"
     >
       <div className="history-grid">
         {versions.map((version) => {
@@ -48,7 +48,7 @@ export function ModelHistoryPanel({
                 className="button button-ghost button-small"
                 onClick={() => onToggleCompare(version.modelId)}
               >
-                {isCompared ? "比較解除" : "比較"}
+                {isCompared ? "取消对比" : "对比"}
               </button>
             </article>
           );

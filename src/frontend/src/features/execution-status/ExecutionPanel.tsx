@@ -22,6 +22,16 @@ function resolvePhaseStatus(agentRuns: AgentRun[]): PhaseItem[] {
     "購買候補取得",
   ];
 
+  const phaseDisplayLabels: Record<string, string> = {
+    "要件整理": "需求整理",
+    "イメージ案生成": "效果图生成",
+    "3D モデル生成": "3D模型生成",
+    "部品抽出": "部件提取",
+    "安全性確認": "安全确认",
+    "手順生成": "步骤生成",
+    "購買候補取得": "采购候选获取",
+  };
+
   return labels.map((label) => {
     const matched = agentRuns.find((run) => {
       if (label === "手順生成") {
@@ -42,14 +52,14 @@ export function ExecutionPanel({ agentRuns }: ExecutionPanelProps) {
 
   return (
     <SectionCard
-      title="実行状況"
-      subtitle="AI の現在地と完了済みタスクを可視化"
+      title="执行状况"
+      subtitle="可视化AI当前位置与已完成任务"
     >
       <div className="phase-progress">
         {phases.map((phase) => (
           <div key={phase.label} className={`phase-pill phase-pill-${phase.status}`}>
             <span className="phase-dot" />
-            <span>{phase.label}</span>
+            <span>{phaseDisplayLabels[phase.label] ?? phase.label}</span>
           </div>
         ))}
       </div>
@@ -79,7 +89,7 @@ export function ExecutionPanel({ agentRuns }: ExecutionPanelProps) {
                 </span>
                 {run.status === "error" && (
                   <button type="button" className="button button-ghost">
-                    再実行
+                     重新执行
                   </button>
                 )}
               </div>

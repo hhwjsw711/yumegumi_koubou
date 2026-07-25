@@ -75,7 +75,7 @@ function getReplaySession(sessionId: string) {
   const session = replaySessions.get(sessionId);
   if (!session) {
     throw new Error(
-      "復元セッションが見つかりません。ログファイルをもう一度読み込んでください。",
+      "恢复会话未找到。请重新加载日志文件。",
     );
   }
 
@@ -88,10 +88,10 @@ function buildReplaySessionTitle(replay: ReplayExport, sessionId: string) {
   }
 
   if (replay.sourceSessionId) {
-    return `復元セッション ${replay.sourceSessionId.slice(0, 8)}`;
+    return `恢复会话 ${replay.sourceSessionId.slice(0, 8)}`;
   }
 
-  return `復元セッション ${sessionId.slice(-8)}`;
+  return `恢复会话 ${sessionId.slice(-8)}`;
 }
 
 function isReplayExport(value: unknown): value is ReplayExport {
@@ -153,7 +153,7 @@ export async function importReplayLogFile(file: File): Promise<CreateSessionResu
   const replay = parseReplayFromFile(parsed);
 
   if (!replay) {
-    throw new Error("この JSON には replay セクションがありません。");
+    throw new Error("此 JSON 中没有 replay 部分。");
   }
 
   return registerReplayExport(replay);
@@ -161,7 +161,7 @@ export async function importReplayLogFile(file: File): Promise<CreateSessionResu
 
 export const replaySessionRepository: SessionRepository = {
   async createSession() {
-    throw new Error("復元セッションから新規セッションは作成できません。");
+    throw new Error("无法从恢复会话创建新会话。");
   },
 
   async getMessages(sessionId): Promise<Message[]> {
@@ -173,7 +173,7 @@ export const replaySessionRepository: SessionRepository = {
     const nextTurn = session.scenario.turns[session.nextTurnIndex];
 
     if (!nextTurn) {
-      throw new Error("この replay にはこれ以上再生できるやり取りがありません。");
+      throw new Error("此 replay 中没有更多可回放的交互。");
     }
 
     session.activeTasks.set(nextTurn.taskId, {
@@ -198,7 +198,7 @@ export const replaySessionRepository: SessionRepository = {
 
     const runtimeTask = session.activeTasks.get(taskId);
     if (!runtimeTask) {
-      throw new Error("指定された復元タスクは見つかりません。");
+      throw new Error("未找到指定的恢复任务。");
     }
 
     const turn = session.scenario.turns[runtimeTask.turnIndex];
@@ -238,7 +238,7 @@ export const replaySessionRepository: SessionRepository = {
     const session = getReplaySession(sessionId);
     const detail = session.currentState.modelDetailsByVersion[String(version.versionNumber)];
     if (!detail) {
-      throw new Error("指定されたモデル詳細は replay に含まれていません。");
+      throw new Error("指定的模型详情不在此 replay 中。");
     }
 
     return deepClone(detail);
@@ -249,7 +249,7 @@ export const replaySessionRepository: SessionRepository = {
     const assemblyData =
       session.currentState.assemblyDataByVersion[String(version.versionNumber)];
     if (!assemblyData) {
-      throw new Error("指定された組み立て手順は replay に含まれていません。");
+      throw new Error("指定的组装步骤不在此 replay 中。");
     }
 
     return deepClone(assemblyData);

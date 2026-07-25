@@ -1,4 +1,4 @@
-const defaultThinkingMessage = "考えています...";
+const defaultThinkingMessage = "思考中...";
 
 function looksLikeJapanese(text: string) {
   return /[\u3040-\u30ff\u3400-\u9fff]/.test(text);
@@ -10,7 +10,10 @@ export function localizeTaskProgressMessage(message?: string | null) {
     return defaultThinkingMessage;
   }
 
-  if (looksLikeJapanese(normalized)) {
+  if (
+    looksLikeJapanese(normalized) ||
+    /[\u4e00-\u9fff]/.test(normalized)
+  ) {
     return normalized;
   }
 
@@ -21,7 +24,7 @@ export function localizeTaskProgressMessage(message?: string | null) {
     lower.includes("instruction") ||
     lower.includes("step")
   ) {
-    return "組み立て手順を生成しています...";
+    return "正在生成组装步骤...";
   }
 
   if (
@@ -30,7 +33,7 @@ export function localizeTaskProgressMessage(message?: string | null) {
     lower.includes("3dmodel") ||
     lower.includes("model")
   ) {
-    return "3Dモデルを生成しています...";
+    return "正在生成3D模型...";
   }
 
   if (
@@ -38,7 +41,7 @@ export function localizeTaskProgressMessage(message?: string | null) {
     lower.includes("concept") ||
     lower.includes("render")
   ) {
-    return "イメージ案を生成しています...";
+    return "正在生成概念图...";
   }
 
   if (

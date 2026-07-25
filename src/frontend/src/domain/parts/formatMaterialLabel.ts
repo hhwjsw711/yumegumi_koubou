@@ -3,38 +3,38 @@ import { normalizeMaterialPreset } from "../model/materialPresets";
 
 const materialLabelMap: Record<MaterialPreset, string> = {
   wood: "木材",
-  wood_pine_wood: "パイン材",
-  wood_plywood: "合板",
+  wood_pine_wood: "松木",
+  wood_plywood: "胶合板",
   wood_mdf: "MDF",
   metal: "金属",
-  metal_steel: "スチール",
-  metal_aluminum: "アルミ",
-  plastic: "プラスチック",
-  plastic_acrylic: "アクリル",
-  rubber: "ゴム",
-  rubber_natural_rubber: "天然ゴム",
-  fabric: "布",
-  fabric_canvas: "キャンバス",
-  paper: "紙",
-  paper_cardboard: "段ボール",
-  glass: "ガラス",
-  glass_clear_glass: "透明ガラス",
-  stone: "石",
+  metal_steel: "钢材",
+  metal_aluminum: "铝材",
+  plastic: "塑料",
+  plastic_acrylic: "亚克力",
+  rubber: "橡胶",
+  rubber_natural_rubber: "天然橡胶",
+  fabric: "布料",
+  fabric_canvas: "帆布",
+  paper: "纸",
+  paper_cardboard: "纸板",
+  glass: "玻璃",
+  glass_clear_glass: "透明玻璃",
+  stone: "石材",
   stone_marble: "大理石",
-  unknown: "不明",
+  unknown: "未知",
 };
 
 export function formatMaterialLabel(materialType: string): string {
   if (!materialType) {
-    return "不明";
+    return "未知";
   }
 
-  // If the format is "category_JapaneseName" (e.g. "wood_アカシア集成材"),
-  // extract and return the Japanese part after the underscore.
+  // If the format is "category_ChineseName" (e.g. "wood_赤杨集成材"),
+  // extract and return the Chinese part after the underscore.
   const underscoreIndex = materialType.indexOf("_");
   if (underscoreIndex >= 0) {
     const candidate = materialType.slice(underscoreIndex + 1);
-    // If the part after underscore contains non-ASCII (Japanese), use it directly
+    // If the part after underscore contains non-ASCII (Chinese/Japanese), use it directly
     if (candidate && /[^\x00-\x7F]/.test(candidate)) {
       return candidate;
     }

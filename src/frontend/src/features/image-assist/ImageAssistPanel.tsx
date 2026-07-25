@@ -22,10 +22,10 @@ export function ImageAssistPanel({
 }: ImageAssistPanelProps) {
   if (images.length === 0) {
     return (
-      <SectionCard title="イメージ案">
+      <SectionCard title="效果图方案">
         <EmptyState
-          title="画像がまだありません"
-          description="チャットから画像生成を依頼すると、ここに最新の画像が表示されます。"
+          title="暂无图片"
+          description="在聊天中请求生成图片后，将在此显示最新图片。"
         />
       </SectionCard>
     );
@@ -36,8 +36,8 @@ export function ImageAssistPanel({
 
   return (
     <SectionCard
-      title="イメージ案"
-      subtitle="最新の生成画像を大きく表示し、過去の案は右側から切り替えできます。"
+      title="效果图方案"
+      subtitle="大图显示最新生成的图片，历史方案可从右侧切换。"
     >
       <div className="image-assist-layout">
         <article className="image-selected-card image-selected-card-hero">
@@ -46,8 +46,8 @@ export function ImageAssistPanel({
 
         <aside className="image-history-rail">
           <div className="image-history-rail-header">
-            <strong>履歴</strong>
-            <span>{images.length}件</span>
+             <strong>历史</strong>
+             <span>{images.length}张</span>
           </div>
 
           <div className="image-history-rail-list">
@@ -58,7 +58,7 @@ export function ImageAssistPanel({
             >
               <img src={selectedImage.imageUrl} alt={selectedImage.promptSummary} />
               <div className="image-rail-copy">
-                <strong>現在の画像</strong>
+                 <strong>当前图片</strong>
                 <span>{formatImageTime(selectedImage.createdAt)}</span>
               </div>
             </button>

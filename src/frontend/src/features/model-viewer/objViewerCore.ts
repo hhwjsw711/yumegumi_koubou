@@ -875,6 +875,22 @@ function getMaterialBaseColor(preset: MaterialPreset) {
       return "#edf4f7";
     case "不明":
       return "#b7b1a7";
+    case "胶合板":
+      return "#d3ae7f";
+    case "实木":
+      return "#c78e53";
+    case "刨花板":
+      return "#c5a078";
+    case "钢材":
+      return "#7e858d";
+    case "铝材":
+      return "#bbc4cb";
+    case "树脂":
+      return "#ebe9e3";
+    case "亚克力":
+      return "#edf4f7";
+    case "未知":
+      return "#b7b1a7";
     default:
       return "#b7b1a7";
   }

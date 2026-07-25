@@ -110,24 +110,42 @@ const materialAliasMap = new Map<string, MaterialPreset>([
   ["other", "unknown"],
   ["misc", "unknown"],
   ["合板", "wood_plywood"],
+  ["胶合板", "wood_plywood"],
   ["無垢材", "wood"],
   ["無垢", "wood"],
   ["集成材", "wood"],
   ["シナ合板", "wood_plywood"],
   ["mdf材", "wood_mdf"],
   ["スチール", "metal_steel"],
+  ["钢材", "metal_steel"],
   ["鋼", "metal_steel"],
   ["アルミ", "metal_aluminum"],
+  ["铝材", "metal_aluminum"],
   ["樹脂", "plastic"],
+  ["树脂", "plastic"],
   ["アクリル", "plastic_acrylic"],
+  ["亚克力", "plastic_acrylic"],
   ["ゴム", "rubber_natural_rubber"],
+  ["橡胶", "rubber_natural_rubber"],
   ["布", "fabric"],
+  ["布料", "fabric"],
   ["紙", "paper"],
+  ["纸", "paper"],
   ["段ボール", "paper_cardboard"],
+  ["纸板", "paper_cardboard"],
   ["ガラス", "glass_clear_glass"],
+  ["玻璃", "glass_clear_glass"],
   ["石", "stone"],
+  ["石材", "stone"],
   ["大理石", "stone_marble"],
   ["不明", "unknown"],
+  ["未知", "unknown"],
+  ["相思木集成材", "wood"],
+  ["橡木集成材", "wood"],
+  ["白蜡方材", "wood_pine_wood"],
+  ["黑皮铁", "metal_steel"],
+  ["钢扁条", "metal_steel"],
+  ["胶合板", "wood_plywood"],
 ]);
 
 function resolveSpecificMaterialPreset(normalized: string) {
@@ -172,6 +190,7 @@ export function normalizeMaterialPreset(value?: string | null): MaterialPreset {
         "杉",
         "ヒノキ",
         "檜",
+        "松木",
       ])
     ) {
       return "wood_pine_wood";
@@ -181,6 +200,7 @@ export function normalizeMaterialPreset(value?: string | null): MaterialPreset {
         "plywood",
         "veneerplywood",
         "合板",
+        "胶合板",
         "シナ合板",
         "ベニヤ",
         "ラワン合板",
@@ -196,6 +216,7 @@ export function normalizeMaterialPreset(value?: string | null): MaterialPreset {
         "particleboard",
         "パーティクルボード",
         "osb",
+        "刨花板",
       ])
     ) {
       return "wood_mdf";
@@ -204,17 +225,17 @@ export function normalizeMaterialPreset(value?: string | null): MaterialPreset {
   }
 
   if (normalized.startsWith("metal_")) {
-    if (includesMaterialToken(normalized, ["steel", "iron", "スチール", "鉄", "ステンレス"])) {
+    if (includesMaterialToken(normalized, ["steel", "iron", "スチール", "铁", "钢材", "ステンレス"])) {
       return "metal_steel";
     }
-    if (includesMaterialToken(normalized, ["aluminum", "aluminium", "アルミ"])) {
+    if (includesMaterialToken(normalized, ["aluminum", "aluminium", "アルミ", "铝材"])) {
       return "metal_aluminum";
     }
     return "metal";
   }
 
   if (normalized.startsWith("plastic_")) {
-    if (includesMaterialToken(normalized, ["acrylic", "pmma", "アクリル"])) {
+    if (includesMaterialToken(normalized, ["acrylic", "pmma", "アクリル", "亚克力"])) {
       return "plastic_acrylic";
     }
     return "plastic";
@@ -259,22 +280,22 @@ export function normalizeMaterialPreset(value?: string | null): MaterialPreset {
     return normalized as MaterialPreset;
   }
 
-  if (includesMaterialToken(normalized, ["plywood", "合板", "シナ合板", "ベニヤ"])) {
+  if (includesMaterialToken(normalized, ["plywood", "合板", "胶合板", "シナ合板", "ベニヤ"])) {
     return "wood_plywood";
   }
-  if (includesMaterialToken(normalized, ["pine", "spf", "パイン", "松", "杉", "ヒノキ", "檜"])) {
+  if (includesMaterialToken(normalized, ["pine", "spf", "パイン", "松", "松木", "杉", "ヒノキ", "檜"])) {
     return "wood_pine_wood";
   }
-  if (includesMaterialToken(normalized, ["mdf", "mdf材", "particleboard", "パーティクルボード", "osb"])) {
+  if (includesMaterialToken(normalized, ["mdf", "mdf材", "particleboard", "パーティクルボード", "刨花板", "osb"])) {
     return "wood_mdf";
   }
-  if (includesMaterialToken(normalized, ["steel", "iron", "スチール", "鉄", "ステンレス"])) {
+  if (includesMaterialToken(normalized, ["steel", "iron", "スチール", "铁", "钢材", "ステンレス"])) {
     return "metal_steel";
   }
-  if (includesMaterialToken(normalized, ["aluminum", "aluminium", "アルミ"])) {
+  if (includesMaterialToken(normalized, ["aluminum", "aluminium", "アルミ", "铝材"])) {
     return "metal_aluminum";
   }
-  if (includesMaterialToken(normalized, ["acrylic", "pmma", "アクリル"])) {
+  if (includesMaterialToken(normalized, ["acrylic", "pmma", "アクリル", "亚克力"])) {
     return "plastic_acrylic";
   }
   if (normalized.includes("rubber")) {

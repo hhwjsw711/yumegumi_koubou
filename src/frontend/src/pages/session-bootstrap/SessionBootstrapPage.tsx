@@ -23,7 +23,7 @@ export function SessionBootstrapPage() {
           setError(
             bootstrapError instanceof Error
               ? bootstrapError.message
-              : "セッションの作成に失敗しました。",
+              : "创建会话失败。",
           );
         }
       }
@@ -39,10 +39,10 @@ export function SessionBootstrapPage() {
   if (error) {
     return (
       <div className="loading-state">
-        <EmptyState title="セッション作成に失敗しました" description={error} />
+        <EmptyState title="创建会话失败" description={error} />
       </div>
     );
   }
 
-  return <div className="loading-state">セッションを作成しています...</div>;
+  return <div className="loading-state">正在创建会话...</div>;
 }

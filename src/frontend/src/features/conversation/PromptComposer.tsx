@@ -118,8 +118,8 @@ export function PromptComposer({ onSend, disabled, embedded }: PromptComposerPro
       className="button button-primary chat-send-button"
       onClick={() => void handleSend()}
       disabled={!canSend}
-      aria-label="送信"
-      title="送信"
+       aria-label="发送"
+       title="发送"
     >
       {isSending ? "..." : <span className="chat-send-glyph" aria-hidden="true" />}
     </button>
@@ -131,8 +131,8 @@ export function PromptComposer({ onSend, disabled, embedded }: PromptComposerPro
       className="button chat-image-button"
       onClick={() => inputRef.current?.click()}
       disabled={disabled || isSending}
-      aria-label="画像を添付"
-      title="画像を添付"
+       aria-label="添加图片"
+       title="添加图片"
     >
       <svg className="chat-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path
@@ -161,7 +161,7 @@ export function PromptComposer({ onSend, disabled, embedded }: PromptComposerPro
         <textarea
           ref={textareaRef}
           className="prompt-textarea chat-prompt-textarea"
-          placeholder="作りたい家具の要望を書いてください。"
+          placeholder="请写下您想制作的家具需求。"
           value={text}
           onChange={(event) => setText(event.target.value)}
           onInput={() => syncTextareaHeight()}
@@ -205,8 +205,8 @@ export function PromptComposer({ onSend, disabled, embedded }: PromptComposerPro
 
   return (
     <SectionCard
-      title="メッセージ送信"
-      subtitle="テキストと画像で要望を送信"
+      title="发送消息"
+      subtitle="通过文字和图片发送需求"
       className="chat-composer-card"
     >
       {content}

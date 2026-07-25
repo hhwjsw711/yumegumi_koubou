@@ -36,7 +36,7 @@ function formatHistoryDate(value: string) {
     return value;
   }
 
-  return new Intl.DateTimeFormat("ja-JP", {
+  return new Intl.DateTimeFormat("zh-CN", {
     month: "2-digit",
     day: "2-digit",
     hour: "2-digit",
@@ -47,10 +47,10 @@ function formatHistoryDate(value: string) {
 
 function getLocationLabel(entry: SessionHistoryEntry) {
   if (entry.lastVisitedPath.includes("/parts/")) {
-    return "部品詳細";
+    return "部件详情";
   }
 
-  return "ワークスペース";
+  return "工作区";
 }
 
 export function AppHeader({
@@ -178,7 +178,7 @@ export function AppHeader({
       navigate(`/sessions/${nextSession.sessionId}/workspace`);
     } catch (error) {
       window.alert(
-        toUserFacingErrorMessage(error, "新しいセッションの開始に失敗しました。"),
+        toUserFacingErrorMessage(error, "启动新会话失败。"),
       );
     } finally {
       setIsCreatingSession(false);
@@ -205,7 +205,7 @@ export function AppHeader({
       navigate(`/sessions/${replaySession.sessionId}/workspace`);
     } catch (error) {
       window.alert(
-        toUserFacingErrorMessage(error, "ログファイルの復元に失敗しました。"),
+        toUserFacingErrorMessage(error, "日志文件恢复失败。"),
       );
     } finally {
       setIsImportingReplay(false);
@@ -227,7 +227,7 @@ export function AppHeader({
             ref={menuPanelRef}
             className="history-popover"
             role="dialog"
-            aria-label="メニュー"
+            aria-label="菜单"
             style={{
               top: `${popoverPosition.top}px`,
               left: `${popoverPosition.left}px`,
@@ -235,7 +235,7 @@ export function AppHeader({
             }}
           >
             <div className="history-popover-head">
-              <strong>メニュー</strong>
+              <strong>菜单</strong>
             </div>
             <div className="header-menu-actions">
               <button
@@ -246,7 +246,7 @@ export function AppHeader({
                   setIsHistoryExpanded((current) => !current);
                 }}
               >
-                <span>履歴を見る</span>
+                 <span>查看历史</span>
                 <strong>{isHistoryExpanded ? "−" : "+"}</strong>
               </button>
               <button
@@ -255,14 +255,14 @@ export function AppHeader({
                 disabled={isImportingReplay}
                 onClick={handleOpenReplayImport}
               >
-                <span>{isImportingReplay ? "復元中..." : "ログから復元"}</span>
+                 <span>{isImportingReplay ? "恢复中..." : "从日志恢复"}</span>
               </button>
               <button
                 type="button"
                 className="header-menu-action"
                 onClick={handleDownloadDebugLog}
               >
-                <span>デバッグログ出力</span>
+                 <span>调试日志输出</span>
               </button>
             </div>
             {isHistoryExpanded ? (
@@ -270,8 +270,8 @@ export function AppHeader({
                 <div className="header-menu-divider" />
                 {historyEntries.length === 0 ? (
                   <div className="history-popover-empty">
-                    <p>履歴はまだありません。</p>
-                    <span>このブラウザで開いたセッションをここに表示します。</span>
+                     <p>暂无历史记录。</p>
+                     <span>在此浏览器中打开的会话将在此显示。</span>
                   </div>
                 ) : (
                   <div className="history-popover-list">
@@ -300,14 +300,14 @@ export function AppHeader({
                             <span>{getLocationLabel(entry)}</span>
                             <span>v{entry.lastModelVersion ?? "-"}</span>
                             {entry.sessionId === session.sessionId ? (
-                              <span>現在のセッション</span>
+                               <span>当前会话</span>
                             ) : null}
                           </div>
                         </button>
                         <button
                           type="button"
                           className="history-popover-remove-button"
-                          aria-label={`${entry.title} を履歴から削除`}
+                          aria-label={`${entry.title} 从历史中移除`}
                           onClick={() => {
                             removeSessionHistory(entry.sessionId);
                             setHistoryEntries(getSessionHistory());
@@ -331,17 +331,17 @@ export function AppHeader({
       <header className="app-header panel">
         <div className="app-header-left">
           <div className="brand-mark">
-            <img className="brand-mark-image" src="/brand-logo-icon.png" alt="夢組工房" />
+             <img className="brand-mark-image" src="/brand-logo-icon.png" alt="梦组工坊" />
           </div>
           <div>
-            <div className="brand-kicker">夢組工房</div>
+             <div className="brand-kicker">梦组工坊</div>
             <div className="brand-title-editable">
               <input
                 ref={titleInputRef}
                 type="text"
                 className="brand-title-input"
                 value={titleDraft}
-                aria-label="セッション名"
+                 aria-label="会话名称"
                 onChange={(event) => setTitleDraft(event.target.value)}
                 onBlur={commitSessionTitle}
                 onKeyDown={handleSessionTitleKeyDown}
@@ -349,7 +349,7 @@ export function AppHeader({
               <button
                 type="button"
                 className="brand-title-edit-button"
-                aria-label="セッション名を編集"
+                 aria-label="编辑会话名称"
                 onClick={focusSessionTitleInput}
               >
                 ✎
@@ -371,7 +371,7 @@ export function AppHeader({
             disabled={isCreatingSession || isImportingReplay}
             onClick={handleCreateSession}
           >
-            {isCreatingSession ? "新規作成中..." : "新しいセッション"}
+            {isCreatingSession ? "新建中..." : "新建会话"}
           </button>
           <div className="history-popover-anchor" ref={menuAnchorRef}>
             <button
@@ -381,7 +381,7 @@ export function AppHeader({
               }`}
               aria-expanded={isMenuOpen}
               aria-haspopup="dialog"
-              aria-label="メニューを開く"
+              aria-label="打开菜单"
               onClick={() => setIsMenuOpen((current) => !current)}
             >
               <span className="hamburger-icon" aria-hidden="true">
@@ -397,7 +397,7 @@ export function AppHeader({
             disabled={!canExportPdf || isExportingPdf}
             onClick={onExportPdf}
           >
-            {isExportingPdf ? "PDF出力中..." : "手順書をPDF出力"}
+            {isExportingPdf ? "PDF导出中..." : "导出步骤书PDF"}
           </button>
         </div>
       </header>

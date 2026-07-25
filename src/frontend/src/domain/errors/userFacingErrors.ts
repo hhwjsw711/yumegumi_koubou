@@ -1,12 +1,12 @@
 const monthlySpendCapMessage =
-  "AI生成の利用上限に達したため、現在は処理を実行できません。AI Studio の spend cap を確認してください。";
+  "AI生成的使用额度已达上限，当前无法执行处理。请检查 AI Studio 的 spend cap 设置。";
 
 const lostConversationMessage =
-  "会話状態が失われました。新しいセッションを開始してください。";
+  "会话状态已丢失。请开始新的会话。";
 
 export function toUserFacingErrorMessage(
   error: unknown,
-  fallback = "処理に失敗しました。",
+  fallback = "处理失败。",
 ): string {
   const rawMessage =
     typeof error === "string"
@@ -44,7 +44,7 @@ export function toUserFacingErrorMessage(
   if (normalizedMessage.includes("model unreachable")) {
     return normalizedMessage.includes("429")
       ? monthlySpendCapMessage
-      : "AIモデルへの接続に失敗しました。しばらく待ってから再試行してください。";
+      : "AI模型连接失败。请稍后重试。";
   }
 
   return rawMessage;

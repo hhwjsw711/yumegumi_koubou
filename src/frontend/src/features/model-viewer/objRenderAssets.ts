@@ -17,7 +17,7 @@ export const fallbackMesh: ParsedObjMesh = {
   vertices: [],
   faces: [],
 };
-export const fallbackSourceLabel = "3Dモデル";
+export const fallbackSourceLabel = "3D模型";
 
 let materialTexturePromise: Promise<MaterialTextureMap> | null = null;
 
@@ -42,12 +42,12 @@ function buildObjSourceLabel(objUrl: string) {
     const fileName = url.pathname.split("/").filter(Boolean).pop();
 
     if (!fileName || fileName === "model") {
-      return "API取得OBJ";
+      return "API获取OBJ";
     }
 
     return decodeURIComponent(fileName);
   } catch {
-    return "OBJデータ";
+      return "OBJ数据";
   }
 }
 
@@ -81,7 +81,7 @@ export async function loadObjMeshFromUrl(
     const startedAt = Date.now();
     const response = await fetch(resolvedUrl);
     if (!response.ok) {
-      throw new Error(`OBJの読み込みに失敗しました: ${resolvedUrl}`);
+      throw new Error(`OBJ加载失败: ${resolvedUrl}`);
     }
 
     const source = await response.text();

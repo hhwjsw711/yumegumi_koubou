@@ -11,12 +11,12 @@ type ConversationPanelProps = {
 
 function formatRoleLabel(role: Message["role"]) {
   if (role === "user") {
-    return "あなた";
+    return "你";
   }
   if (role === "system") {
-    return "システム";
+    return "系统";
   }
-  return "夢組工房";
+  return "梦组工坊";
 }
 
 function getAvatarSource(role: Message["role"]) {
@@ -29,19 +29,19 @@ function getAvatarSource(role: Message["role"]) {
 
 function getAvatarAlt(role: Message["role"]) {
   if (role === "user") {
-    return "ユーザー";
+    return "用户";
   }
   if (role === "system") {
-    return "システム";
+    return "系统";
   }
 
-  return "夢組工房";
+  return "梦组工坊";
 }
 
 function formatMessageTime(value: string) {
   const date = new Date(value);
   if (!Number.isNaN(date.getTime())) {
-    return new Intl.DateTimeFormat("ja-JP", {
+    return new Intl.DateTimeFormat("zh-CN", {
       hour: "2-digit",
       minute: "2-digit",
       hour12: false,
@@ -121,7 +121,7 @@ export function ConversationPanel({ messages, embedded }: ConversationPanelProps
               >
                 {displayContent ? <MarkdownMessageContent content={displayContent} /> : null}
                 {message.isPending ? (
-                  <div className="chat-message-loading" aria-label="読み込み中">
+                  <div className="chat-message-loading" aria-label="加载中">
                     <span />
                     <span />
                     <span />
@@ -135,7 +135,7 @@ export function ConversationPanel({ messages, embedded }: ConversationPanelProps
                         className="chat-message-image"
                         src={imageUrl}
                         onLoad={() => scrollToBottom()}
-                        alt={displayContent || "送信画像"}
+                        alt={displayContent || "发送图片"}
                       />
                     ))}
                   </div>
@@ -165,7 +165,7 @@ export function ConversationPanel({ messages, embedded }: ConversationPanelProps
   }
 
   return (
-    <SectionCard title="会話" subtitle="メッセージ履歴" className="chat-thread-card">
+    <SectionCard title="对话" subtitle="消息历史" className="chat-thread-card">
       {content}
     </SectionCard>
   );

@@ -68,10 +68,10 @@ export function AssemblyPanel({
 
   if (!assemblyData) {
     return (
-      <SectionCard title="手順確認" subtitle="購入部材と組み立て手順">
+      <SectionCard title="步骤确认" subtitle="购买材料与组装步骤">
         <EmptyState
-          title="組み立てデータがありません"
-          description="モデルを選択すると、購入部材一覧と組み立て手順をここに表示します。"
+          title="暂无组装数据"
+          description="选择模型后，将在此显示购买材料列表与组装步骤。"
         />
       </SectionCard>
     );
@@ -88,11 +88,11 @@ export function AssemblyPanel({
 
   return (
     <SectionCard
-      title="手順確認"
-      subtitle="購入部材一覧と工程ごとの3D表示、接合部品を確認できます。"
+      title="步骤确认"
+      subtitle="可查看购买材料列表、各工序的3D显示及连接部件。"
     >
       <div className="assembly-section">
-        <h3>購入部材一覧</h3>
+         <h3>购买材料列表</h3>
         <div className="purchase-grid">
           {assemblyData.purchaseItems.map((item) => (
             <div key={item.id} className="purchase-card">
@@ -117,7 +117,7 @@ export function AssemblyPanel({
 
         {assemblyData.fastenerSummary && assemblyData.fastenerSummary.length > 0 ? (
           <div className="assembly-fastener-summary">
-            <h3>接合部品一覧</h3>
+             <h3>连接部件列表</h3>
             <div className="purchase-grid">
               {assemblyData.fastenerSummary.map((fastener) => {
                 const fastenerMeta = formatFastenerSummaryMeta(fastener);
@@ -139,7 +139,7 @@ export function AssemblyPanel({
       </div>
 
       <div className="assembly-section">
-        <h3>組み立て手順</h3>
+         <h3>组装步骤</h3>
         <div className="step-flow-list">
           {assemblyData.steps.map((step) => {
             const visibleMeshIds = step.visualState.activeMeshIds;
@@ -161,7 +161,7 @@ export function AssemblyPanel({
               >
                 <div className="assembly-step-head">
                   <div>
-                    <div className="step-index">手順 {step.stepNumber}</div>
+                     <div className="step-index">步骤 {step.stepNumber}</div>
                     <strong>{step.title}</strong>
                   </div>
                 </div>
@@ -177,14 +177,14 @@ export function AssemblyPanel({
                       visibleMeshIds={visibleMeshIds}
                       highlightMeshIds={highlightedMeshIds}
                       stageClassName="assembly-step-viewer"
-                      overlayTitle={`手順 ${step.stepNumber}`}
-                      overlayDescription="ドラッグで回転 / Shift+ドラッグで移動 / ホイールでズーム"
+                       overlayTitle={`步骤 ${step.stepNumber}`}
+                       overlayDescription="拖拽旋转 / Shift+拖拽平移 / 滚轮缩放"
                     />
                   ) : (
                     <div className="assembly-step-viewer part-focus-stage">
                       <EmptyState
-                        title="3Dモデルを表示できません"
-                        description="モデルデータが取得できると、この手順の3D表示を確認できます。"
+                         title="无法显示3D模型"
+                         description="获取模型数据后，可查看此步骤的3D显示。"
                       />
                     </div>
                   )}
@@ -194,7 +194,7 @@ export function AssemblyPanel({
 
                     {step.fasteners && step.fasteners.length > 0 ? (
                       <div className="assembly-step-connector-block">
-                        <strong className="assembly-step-subtitle">接合部品</strong>
+                        <strong className="assembly-step-subtitle">连接部件</strong>
                         <div className="assembly-step-connector-list">
                           {step.fasteners.map((fastener) => {
                             const fastenerMeta = formatFastenerMeta(fastener);
@@ -214,7 +214,7 @@ export function AssemblyPanel({
 
                     {step.jointNotes && step.jointNotes.length > 0 ? (
                       <div className="assembly-step-connector-block">
-                        <strong className="assembly-step-subtitle">接合時の注意</strong>
+                        <strong className="assembly-step-subtitle">连接注意事项</strong>
                         <div className="assembly-step-connector-list">
                           {step.jointNotes.map((note, index) => (
                             <div

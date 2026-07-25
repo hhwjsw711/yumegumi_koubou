@@ -219,7 +219,7 @@ function drawContainedImage(
 }
 
 function formatDateLabel(date = new Date()) {
-  return new Intl.DateTimeFormat("ja-JP", {
+  return new Intl.DateTimeFormat("zh-CN", {
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
@@ -258,7 +258,7 @@ function createPage(builder: BuilderState) {
   ctx.fillStyle = MUTED_COLOR;
   setFont(ctx, 15, 600);
   ctx.textBaseline = "top";
-  ctx.fillText("夢組工房 組み立て手順書", MARGIN_X, 38);
+  ctx.fillText("梦组工坊 组装说明书", MARGIN_X, 38);
 
   const pageNumber = builder.pages.length + 1;
   const versionLabel = `v${builder.model.versionNumber}`;
@@ -329,7 +329,7 @@ function drawHero(
 ) {
   const page = getCurrentPage(builder);
   const { ctx } = page;
-  const title = `${builder.session.title} 手順書`;
+  const title = `${builder.session.title} 说明书`;
 
   ctx.fillStyle = "#5674ab";
   setFont(ctx, 18, 700);
@@ -344,7 +344,7 @@ function drawHero(
 
   page.cursorY = drawTextBlock(
     ctx,
-    `3Dモデル v${builder.model.versionNumber} / PDF出力 ${builder.exportDateLabel}`,
+    `3D模型 v${builder.model.versionNumber} / PDF导出 ${builder.exportDateLabel}`,
     MARGIN_X,
     page.cursorY,
     CONTENT_WIDTH,
@@ -358,8 +358,8 @@ function drawHero(
   page.cursorY += 18;
 
   const chips = [
-    `サイズ: ${builder.model.summaryParams.width} x ${builder.model.summaryParams.height} x ${builder.model.summaryParams.depth} mm`,
-    `モデルID: ${builder.model.modelId}`,
+    `尺寸: ${builder.model.summaryParams.width} x ${builder.model.summaryParams.height} x ${builder.model.summaryParams.depth} mm`,
+    `模型ID: ${builder.model.modelId}`,
   ];
 
   let chipX = MARGIN_X;
@@ -382,8 +382,8 @@ function drawHero(
 
   drawSectionHeading(
     builder,
-    "完成イメージ",
-    "仕上げ表示を 横 / 上 / 正面 から確認できます。",
+    "完成图像",
+    "可从侧面 / 顶部 / 正面查看完成效果。",
   );
 
   const completionCardHeight = 342;
@@ -403,7 +403,7 @@ function drawHero(
 
   completionPage.cursorY += completionCardHeight + SECTION_GAP;
 
-  drawSectionHeading(builder, "三面図", "横 / 上 / 正面 から見た寸法付きの図面です。");
+  drawSectionHeading(builder, "三视图", "从侧面 / 顶部 / 正面查看的带尺寸图纸。");
 
   const viewCardHeight = 334;
   const viewPage = ensureSpace(builder, viewCardHeight + 24);
@@ -532,7 +532,7 @@ function measurePartCardHeight(
   );
   const metaHeight = measureTextHeight(
     ctx,
-    `材質 ${formatMaterialLabel(part.materialType)} / 数量 ${part.quantity ?? 1}`,
+    `材质 ${formatMaterialLabel(part.materialType)} / 数量 ${part.quantity ?? 1}`,
     cardWidth - 48,
     15,
     22,
@@ -579,7 +579,7 @@ function drawPartCard(
 
   drawTextBlock(
     ctx,
-    `材質 ${formatMaterialLabel(part.materialType)} / 数量 ${part.quantity ?? 1}`,
+    `材质 ${formatMaterialLabel(part.materialType)} / 数量 ${part.quantity ?? 1}`,
     x + 24,
     dimensionsBottom + 6,
     width - 48,
@@ -793,7 +793,7 @@ function measureStepCardHeight(
   const cautionHeight = caution
     ? measureTextHeight(ctx, caution, CONTENT_WIDTH - 80, 15, 22, 600)
     : 0;
-  const partsText = `使用部品 ${partsLabel || "-"}`;
+  const partsText = `使用部件 ${partsLabel || "-"}`;
   const partsHeight = measureTextHeight(ctx, partsText, CONTENT_WIDTH - 48, 15, 22, 600);
   const fastenerCardWidth = CONTENT_WIDTH - 48;
   const fastenerBlockHeight =
@@ -847,7 +847,7 @@ function drawAssemblyStepCard(
   fillRoundedRect(ctx, MARGIN_X + 20, y + 18, 90, 34, 17, "#eaf1ff", "#bfd3ff");
   ctx.fillStyle = ACCENT_COLOR;
   setFont(ctx, 15, 700);
-  ctx.fillText(`手順 ${step.stepNumber}`, MARGIN_X + 36, y + 28);
+  ctx.fillText(`步骤 ${step.stepNumber}`, MARGIN_X + 36, y + 28);
 
   ctx.fillStyle = TEXT_COLOR;
   setFont(ctx, 24, 700);
@@ -887,7 +887,7 @@ function drawAssemblyStepCard(
 
   drawTextBlock(
     ctx,
-    `使用部品 ${partsLabel || "-"}`,
+    `使用部件 ${partsLabel || "-"}`,
     MARGIN_X + 24,
     cursorY + 18,
     CONTENT_WIDTH - 48,
@@ -904,7 +904,7 @@ function drawAssemblyStepCard(
     18 +
     measureTextHeight(
       ctx,
-      `使用部品 ${partsLabel || "-"}`,
+      `使用部件 ${partsLabel || "-"}`,
       CONTENT_WIDTH - 48,
       15,
       22,
@@ -914,7 +914,7 @@ function drawAssemblyStepCard(
   if (step.fasteners && step.fasteners.length > 0) {
     ctx.fillStyle = TEXT_COLOR;
     setFont(ctx, 16, 700);
-    ctx.fillText("接合部品", MARGIN_X + 24, contentBottom + 18);
+    ctx.fillText("连接部件", MARGIN_X + 24, contentBottom + 18);
 
     let fastenerY = contentBottom + 48;
     step.fasteners.forEach((fastener) => {
@@ -1200,8 +1200,8 @@ function createCompletionViewCanvases(
 
   const configs = [
     {
-      label: "横",
-      subtitle: "仕上げ表示",
+      label: "侧面",
+      subtitle: "完成效果",
       rotationX: -0.2,
       rotationY: -1.3,
       zoom: resolvePdfViewZoom(mesh, 720, 520, {
@@ -1214,8 +1214,8 @@ function createCompletionViewCanvases(
       }),
     },
     {
-      label: "上",
-      subtitle: "仕上げ表示",
+      label: "顶部",
+      subtitle: "完成效果",
       rotationX: -1.12,
       rotationY: 0.2,
       zoom: resolvePdfViewZoom(mesh, 720, 520, {
@@ -1229,7 +1229,7 @@ function createCompletionViewCanvases(
     },
     {
       label: "正面",
-      subtitle: "仕上げ表示",
+      subtitle: "完成效果",
       rotationX: -0.16,
       rotationY: 0.18,
       zoom: resolvePdfViewZoom(mesh, 720, 520, {
@@ -1303,8 +1303,8 @@ function createThreeViewCanvases(
 
   const configs = [
     {
-      label: "横",
-      subtitle: "横から見た図",
+      label: "侧面",
+      subtitle: "侧视图",
       rotationX: 0,
       rotationY: -Math.PI / 2,
       projectionMode: "orthographic" as const,
@@ -1319,8 +1319,8 @@ function createThreeViewCanvases(
       }),
     },
     {
-      label: "上",
-      subtitle: "上から見た図",
+      label: "顶部",
+      subtitle: "俯视图",
       rotationX: -Math.PI / 2,
       rotationY: 0,
       projectionMode: "orthographic" as const,
@@ -1336,7 +1336,7 @@ function createThreeViewCanvases(
     },
     {
       label: "正面",
-      subtitle: "正面から見た図",
+      subtitle: "正视图",
       rotationX: 0,
       rotationY: 0,
       projectionMode: "orthographic" as const,
@@ -1414,8 +1414,8 @@ function buildManualPages(
 
   drawSectionHeading(
     builder,
-    "部品一覧",
-    "部品ごとの寸法、材質、数量をまとめています。",
+    "部件清单",
+    "汇总了各部件的尺寸、材质和数量。",
     measureFirstPartGridRowHeight(getCurrentPage(builder).ctx, input.model.parts),
   );
   drawPartGrid(builder, input.model.parts);
@@ -1423,8 +1423,8 @@ function buildManualPages(
   if (input.assemblyData.fastenerSummary && input.assemblyData.fastenerSummary.length > 0) {
     drawSectionHeading(
       builder,
-      "接合部品一覧",
-      "手順書全体で必要になる接合部品と合計数量をまとめています。",
+      "连接部件清单",
+      "汇总了说明书全部步骤所需的连接部件及总数。",
       measureFirstFastenerSummaryRowHeight(
         getCurrentPage(builder).ctx,
         input.assemblyData.fastenerSummary,
@@ -1435,8 +1435,8 @@ function buildManualPages(
 
   drawSectionHeading(
     builder,
-    "組み立て手順",
-    "各工程で追加する部品と、その時点のモデル表示を確認できます。",
+    "组装步骤",
+    "可查看各步骤添加的部件及当时的模型显示。",
     input.assemblyData.steps[0]
       ? measureAssemblyStepBlockHeight(
           getCurrentPage(builder).ctx,
@@ -1606,8 +1606,8 @@ export async function exportAssemblyManualPdf(input: AssemblyManualPdfInput) {
       return [
         step.stepNumber,
         createPerspectiveViewCanvas(input.model, input.selectedMaterialPreset, renderAssets, {
-          label: "俯瞰パース",
-          subtitle: "工程の全体像",
+          label: "鸟瞰透视图",
+          subtitle: "步骤全景",
           visibleMeshIds,
           mode: "parts",
         }),

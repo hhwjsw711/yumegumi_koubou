@@ -55,7 +55,7 @@ export function PartFocusPage() {
           .find((candidate): candidate is LocatedPart => Boolean(candidate.part));
 
         if (!partLocation) {
-          throw new Error("指定された部品が見つかりません。");
+          throw new Error("指定的部件未找到。");
         }
 
         if (cancelled) {
@@ -69,7 +69,7 @@ export function PartFocusPage() {
           setError(
             loadError instanceof Error
               ? loadError.message
-              : "部品情報の読み込みに失敗しました。",
+               : "加载部件信息失败。",
           );
         }
       } finally {
@@ -105,7 +105,7 @@ export function PartFocusPage() {
         ? buildSessionView({
             sessionId,
             selectedVersion,
-            saveState: "保存済み",
+            saveState: "已保存",
             sessionTitle,
           })
         : null,
@@ -134,19 +134,19 @@ export function PartFocusPage() {
   }, [partId, selectedVersion?.versionNumber, session, sessionId]);
 
   if (!sessionId || !partId) {
-    return <div className="loading-state">部品詳細ページのパラメーターが不足しています。</div>;
+    return <div className="loading-state">部件详情页参数不足。</div>;
   }
 
   if (isLoading) {
-    return <div className="loading-state">部品情報を読み込んでいます...</div>;
+    return <div className="loading-state">正在加载部件信息...</div>;
   }
 
   if (error || !session || !locatedPart) {
     return (
       <div className="loading-state">
         <EmptyState
-          title="部品情報を表示できません"
-          description={error ?? "指定された部品が見つかりません。"}
+          title="无法显示部件信息"
+          description={error ?? "指定的部件未找到。"}
         />
       </div>
     );
@@ -163,12 +163,12 @@ export function PartFocusPage() {
     >
       <div className="breadcrumb-row">
         <Link className="button button-ghost" to={`/sessions/${sessionId}/workspace`}>
-          ワークスペースに戻る
+          返回工作区
         </Link>
       </div>
       <PartFocusLayout
         viewer={
-          <SectionCard title={locatedPart.part.name} subtitle="選択中の部品情報">
+          <SectionCard title={locatedPart.part.name}            subtitle="选中的部件信息">
             <div className="part-focus-stage">
               <div
                 className="part-focus-block"
@@ -181,11 +181,11 @@ export function PartFocusPage() {
               <p>{locatedPart.part.role}</p>
               <dl className="definition-list">
                 <div>
-                  <dt>大きさ</dt>
+                  <dt>尺寸</dt>
                   <dd>{formatPartDimensions(locatedPart.part.dimensions)}</dd>
                 </div>
                 <div>
-                  <dt>材質</dt>
+                  <dt>材质</dt>
                   <dd>{formatMaterialLabel(locatedPart.part.materialType)}</dd>
                 </div>
                 <div>
@@ -193,7 +193,7 @@ export function PartFocusPage() {
                   <dd>{locatedPart.part.quantity ?? 1}</dd>
                 </div>
                 <div>
-                  <dt>バージョン</dt>
+                  <dt>版本</dt>
                   <dd>v{locatedPart.model.versionNumber}</dd>
                 </div>
               </dl>
@@ -202,7 +202,7 @@ export function PartFocusPage() {
         }
         details={
           <div className="stack">
-            <SectionCard title="部品メモ" subtitle="現在の API レスポンスをもとに表示">
+            <SectionCard title="部件备注" subtitle="基于当前API响应显示">
               <p>
                 {[formatMaterialLabel(locatedPart.part.materialType), `数量 ${locatedPart.part.quantity ?? 1}`]
                   .filter(Boolean)

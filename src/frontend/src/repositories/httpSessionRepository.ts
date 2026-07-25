@@ -197,7 +197,7 @@ async function requestJson<T>(
   if (!response.ok) {
     const errorPayload = payload as ApiErrorPayload | null;
     const message = toUserFacingErrorMessage(
-      errorPayload?.error?.message ?? `リクエストに失敗しました: ${response.status}`,
+      errorPayload?.error?.message ?? `请求失败: ${response.status}`,
     );
     const error = new Error(message) as RequestError;
     error.name = "ApiRequestError";
@@ -267,8 +267,8 @@ function summarizeModel(parts: ApiPart[], versionNumber: number, hasAssemblyStep
   const height = Math.max(...parts.map((part) => part.dimensions.h), 0);
   const depth = Math.max(...parts.map((part) => part.dimensions.d), 0);
   const concept = hasAssemblySteps
-    ? `組み立て手順付きモデル v${versionNumber}`
-    : `3Dモデル v${versionNumber}`;
+    ? `含组装步骤的模型 v${versionNumber}`
+    : `3D模型 v${versionNumber}`;
 
   return {
     width,
@@ -333,7 +333,7 @@ function mapPart(part: ApiPart, index: number, total: number): Part {
     partId: String(part.part_id),
     numericId: part.part_id,
     name: part.name,
-    role: `${part.name}を構成する部材`,
+    role: `${part.name}构成部件`,
     materialType: part.material,
     colorCode,
     meshIds: meshIds.length > 0 ? meshIds : [part.name],

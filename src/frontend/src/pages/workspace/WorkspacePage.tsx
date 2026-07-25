@@ -80,20 +80,20 @@ function shouldRetryTaskLookup(error: unknown) {
   const message = error.message.toLowerCase();
   return (
     message.includes("task_not_found") ||
-    message.includes("指定されたタスクは見つかりません") ||
+    message.includes("指定的任务未找到") ||
     message.includes("task was not found") ||
     message.includes("request failed with status 404") ||
-    message.includes("リクエストに失敗しました: 404")
+    message.includes("请求失败: 404")
   );
 }
 
 function formatRunStatus(status: AgentRun["status"]) {
-  if (status === "success") return "完了";
-  if (status === "running") return "実行中";
+  if (status === "success") return "已完成";
+  if (status === "running") return "运行中";
   if (status === "warning") return "注意";
-  if (status === "error") return "エラー";
-  if (status === "retrying") return "再試行中";
-  return "待機中";
+  if (status === "error") return "错误";
+  if (status === "retrying") return "重试中";
+  return "等待中";
 }
 
 function formatRunTime(run: AgentRun) {
@@ -105,7 +105,7 @@ function formatRunTime(run: AgentRun) {
 }
 
 function formatStatusPreviewText(run: AgentRun) {
-  const sourceText = run.detail.trim() || run.summary.trim() || "処理状況を表示しています。";
+  const sourceText = run.detail.trim() || run.summary.trim() || "正在显示处理状态。";
   const normalizedText = stripMarkdownFormatting(sourceText).replace(/\s+/g, " ").trim();
 
   if (normalizedText.length <= 100) {
@@ -115,7 +115,7 @@ function formatStatusPreviewText(run: AgentRun) {
   return `${normalizedText.slice(0, 100).trimEnd()}...`;
 }
 
-const runTimeFormatter = new Intl.DateTimeFormat("ja-JP", {
+const runTimeFormatter = new Intl.DateTimeFormat("zh-CN", {
   hour: "2-digit",
   minute: "2-digit",
   hour12: false,
@@ -152,7 +152,7 @@ function createTaskAssistantMessageId(taskId: string) {
 function getTaskFailureMessage(task: TaskStatusResult) {
   return toUserFacingErrorMessage(
     task.result?.errorMessage ?? task.message,
-    "処理に失敗しました。",
+    "处理失败。",
   );
 }
 
@@ -176,7 +176,7 @@ function buildTaskAssistantMessage(
       ? getTaskFailureMessage(task)
       : task.status === "processing"
         ? localizeTaskProgressMessage(task.message)
-        : task.message ?? "処理が完了しました。";
+        : task.message ?? "处理已完成。";
 
   return createTemporaryMessage("assistant", existingResponse?.content ?? fallbackContent, {
     id: createTaskAssistantMessageId(taskId),
@@ -259,9 +259,9 @@ function detectCompletedWorkspaceTab(
     Boolean(latestVersion?.hasAssemblySteps) &&
     (latestVersionChanged || !previousLatestVersion?.hasAssemblySteps);
   const assemblyCompleted =
-    /組み立て.*完了|組立.*完了|assembly.*completed|assembly.*done/.test(responseText);
+    /组装.*完成|assembly.*completed|assembly.*done/.test(responseText);
   const modelCompleted =
-    /3d.*完了|モデル.*完了|obj.*完了|3d model.*completed|model creation completed/.test(
+    /3d.*完成|模型.*完成|obj.*完成|3d model.*completed|model creation completed/.test(
       responseText,
     );
 
@@ -316,15 +316,15 @@ function looksLikeShortJapaneseStatus(text?: string | null) {
 function inferRunTaskKindFromText(text: string): RunTaskKind {
   const normalized = normalizeStatusText(text).toLowerCase();
 
-  if (/組み立て|組立|手順|説明書|assembly|manual|instruction|step/.test(normalized)) {
+  if (/组装|步骤|说明书|assembly|manual|instruction|step/.test(normalized)) {
     return "assembly";
   }
 
-  if (/3d|obj|モデル|設計|図面|four view|四面図|model/.test(normalized)) {
+  if (/3d|obj|模型|设计|图纸|four view|四面图|model/.test(normalized)) {
     return "model";
   }
 
-  if (/画像|イメージ|image|concept|render/.test(normalized)) {
+  if (/图像|图片|image|concept|render/.test(normalized)) {
     return "image";
   }
 
@@ -350,31 +350,31 @@ function inferRunTaskKind(task: TaskStatusResult, fallbackSummary: string): RunT
 }
 
 function getRunLabel(kind: RunTaskKind) {
-  if (kind === "assembly") return "組み立て手順生成";
-  if (kind === "model") return "3Dモデル生成";
-  if (kind === "image") return "イメージ案生成";
-  return "生成処理";
+  if (kind === "assembly") return "组装步骤生成";
+  if (kind === "model") return "3D模型生成";
+  if (kind === "image") return "图像方案生成";
+  return "生成处理";
 }
 
 function getRunProgressSummary(kind: RunTaskKind) {
-  if (kind === "assembly") return "組み立て手順を生成しています。";
-  if (kind === "model") return "3Dモデルを生成しています。";
-  if (kind === "image") return "イメージ案を生成しています。";
-  return "処理を進めています。";
+  if (kind === "assembly") return "正在生成组装步骤。";
+  if (kind === "model") return "正在生成3D模型。";
+  if (kind === "image") return "正在生成图像方案。";
+  return "正在处理中。";
 }
 
 function getRunCompletedSummary(kind: RunTaskKind) {
-  if (kind === "assembly") return "組み立て手順の生成が完了しました。";
-  if (kind === "model") return "3Dモデルの生成が完了しました。";
-  if (kind === "image") return "イメージ案の生成が完了しました。";
-  return "処理が完了しました。";
+  if (kind === "assembly") return "组装步骤生成已完成。";
+  if (kind === "model") return "3D模型生成已完成。";
+  if (kind === "image") return "图像方案生成已完成。";
+  return "处理已完成。";
 }
 
 function getRunCompletedDetail(kind: RunTaskKind) {
-  if (kind === "assembly") return "組み立て手順を更新し、画面に反映しました。";
-  if (kind === "model") return "3Dモデルを更新し、画面に反映しました。";
-  if (kind === "image") return "生成したイメージを画面に反映しました。";
-  return "最新の結果を画面に反映しました。";
+  if (kind === "assembly") return "组装步骤已更新并反映到界面上。";
+  if (kind === "model") return "3D模型已更新并反映到界面上。";
+  if (kind === "image") return "生成的图像已反映到界面上。";
+  return "最新结果已反映到界面上。";
 }
 
 function getRunProgressDetail(task: TaskStatusResult, kind: RunTaskKind) {
@@ -394,7 +394,7 @@ function buildRunPresentation(task: TaskStatusResult, fallbackSummary: string) {
   if (task.status === "failed") {
     const failureMessage = getTaskFailureMessage(task);
     return {
-      label: "生成処理",
+      label: "生成处理",
       summary: failureMessage,
       detail: failureMessage,
     };
@@ -426,7 +426,7 @@ function createRun(taskId: string, summary: string): AgentRun {
   return {
     id: taskId,
     label: getRunLabel(kind),
-    agent: "APIバックエンド",
+    agent: "API后端",
     status: "running",
     startedAt,
     summary: getRunProgressSummary(kind),
@@ -435,12 +435,12 @@ function createRun(taskId: string, summary: string): AgentRun {
 
   return {
     id: taskId,
-    label: "バックエンド処理",
-    agent: "APIモック",
+    label: "后端处理",
+    agent: "API模拟",
     status: "running",
     startedAt,
     summary,
-    detail: "タスクを受け付けました。完了まで状態を確認しています。",
+    detail: "已接受任务。正在确认状态直到完成。",
   };
 }
 
@@ -485,7 +485,7 @@ function updateRun(
   const nextDetail =
     task.status === "failed"
       ? getTaskFailureMessage(task)
-      : task.message ?? "処理中です...";
+      : task.message ?? "处理中...";
 
   const nextRun =
     currentRuns.find((run) => run.id === taskId) ?? createRun(taskId, fallbackSummary);
@@ -521,7 +521,7 @@ export function WorkspacePage() {
   const [pendingAutoTab, setPendingAutoTab] = useState<WorkspaceTab | null>(null);
   const [isExportingPdf, setIsExportingPdf] = useState(false);
   const [sessionTitle, setSessionTitle] = useState<string | null>(null);
-  const [saveState, setSaveState] = useState("保存済み");
+  const [saveState, setSaveState] = useState("已保存");
   const [activeTaskStatus, setActiveTaskStatus] = useState<
     "processing" | "completed" | "failed" | undefined
   >(undefined);
@@ -549,7 +549,7 @@ export function WorkspacePage() {
             sessionId,
             selectedVersion,
             taskStatus: visibleActiveTaskStatus,
-            saveState: isExportingPdf ? "PDF出力中" : saveState,
+            saveState: isExportingPdf ? "PDF导出中" : saveState,
             sessionTitle,
           })
         : null,
@@ -763,7 +763,7 @@ export function WorkspacePage() {
         if (!cancelled) {
           setBaseDataSessionId(null);
           setError(
-            loadError instanceof Error ? loadError.message : "ワークスペースの読み込みに失敗しました。",
+            loadError instanceof Error ? loadError.message : "加载工作区失败。",
           );
         }
       } finally {
@@ -820,7 +820,7 @@ export function WorkspacePage() {
       } catch (loadError) {
         if (!cancelled) {
           setError(
-            loadError instanceof Error ? loadError.message : "モデル情報の読み込みに失敗しました。",
+            loadError instanceof Error ? loadError.message : "加载模型信息失败。",
           );
         }
       }
@@ -894,7 +894,7 @@ export function WorkspacePage() {
           }
 
           throw new Error(
-            "バックエンドのタスク登録待ちが5分でタイムアウトしました。しばらく待ってから再試行してください。",
+            "后端任务注册等待5分钟超时。请稍后再试。",
           );
         }
 
@@ -915,7 +915,7 @@ export function WorkspacePage() {
       }
 
       if (task.status === "failed") {
-        setSaveState("失敗");
+        setSaveState("失败");
         setActiveTaskStatus(undefined);
         throw new Error(getTaskFailureMessage(task));
       }
@@ -933,7 +933,7 @@ export function WorkspacePage() {
         setPendingAutoTab(nextTab);
       }
 
-      setSaveState("保存済み");
+      setSaveState("已保存");
       setActiveTaskStatus(undefined);
       return;
     }
@@ -946,7 +946,7 @@ export function WorkspacePage() {
 
     const previousLatestVersion = getLatestModelVersion(modelVersions);
     const runSummary =
-      text || (files.length > 0 ? `画像 ${files.length} 枚を送信` : "メッセージを送信");
+      text || (files.length > 0 ? `发送${files.length}张图像` : "发送消息");
     const temporaryImageUrls = files.map((file) => URL.createObjectURL(file));
     const temporaryUserMessage = createTemporaryMessage("user", text, {
       imageUrls: temporaryImageUrls,
@@ -961,7 +961,7 @@ export function WorkspacePage() {
     setMessages((current) => [...current, temporaryUserMessage]);
 
     try {
-      setSaveState("送信中");
+      setSaveState("发送中");
       const accepted = await sessionRepository.sendMessage({
         sessionId,
         text,
@@ -982,7 +982,7 @@ export function WorkspacePage() {
         const errorMessage = toUserFacingErrorMessage(pollError);
 
         setActiveTaskStatus(undefined);
-        setSaveState("失敗");
+        setSaveState("失败");
         setAgentRuns((current) =>
           updateRun(
             current,
@@ -1011,9 +1011,9 @@ export function WorkspacePage() {
         current.filter((message) => message.id !== temporaryUserMessage.id),
       );
       setActiveTaskStatus(undefined);
-      setSaveState("失敗");
+      setSaveState("失败");
       window.alert(
-        toUserFacingErrorMessage(sendError, "メッセージの送信に失敗しました。"),
+        toUserFacingErrorMessage(sendError, "消息发送失败。"),
       );
     }
   }
@@ -1024,7 +1024,7 @@ export function WorkspacePage() {
     }
 
     setIsExportingPdf(true);
-    setSaveState("PDF出力中");
+    setSaveState("PDF导出中");
 
     try {
       await exportAssemblyManualPdf({
@@ -1033,11 +1033,11 @@ export function WorkspacePage() {
         assemblyData,
         selectedMaterialPreset,
       });
-      setSaveState("保存済み");
+      setSaveState("已保存");
     } catch (exportError) {
-      setSaveState("失敗");
+      setSaveState("失败");
       window.alert(
-        toUserFacingErrorMessage(exportError, "PDFの出力に失敗しました。"),
+        toUserFacingErrorMessage(exportError, "PDF导出失败。"),
       );
     } finally {
       setIsExportingPdf(false);
@@ -1045,19 +1045,19 @@ export function WorkspacePage() {
   }
 
   if (!sessionId) {
-    return <div className="loading-state">セッションIDが見つかりません。</div>;
+    return <div className="loading-state">未找到会话ID。</div>;
   }
 
   if (isLoading) {
-    return <div className="loading-state">ワークスペースを読み込んでいます...</div>;
+    return <div className="loading-state">正在加载工作区...</div>;
   }
 
   if (error || !session) {
     return (
       <div className="loading-state">
         <EmptyState
-          title="ワークスペースを表示できません"
-          description={error ?? "予期しないエラーが発生しました。"}
+          title="无法显示工作区"
+          description={error ?? "发生了意外错误。"}
         />
       </div>
     );
@@ -1161,7 +1161,7 @@ export function WorkspacePage() {
               }`}
               onClick={() => setWorkspaceTab("image")}
             >
-              画像
+              图像
             </button>
             <button
               type="button"
@@ -1171,7 +1171,7 @@ export function WorkspacePage() {
               disabled={!canOpenModelTab}
               onClick={() => setWorkspaceTab("model")}
             >
-              3Dモデル
+              3D模型
             </button>
             <button
               type="button"
@@ -1181,7 +1181,7 @@ export function WorkspacePage() {
               disabled={!canOpenStepsTab}
               onClick={() => setWorkspaceTab("steps")}
             >
-              組み立て
+              组装
             </button>
           </div>
 

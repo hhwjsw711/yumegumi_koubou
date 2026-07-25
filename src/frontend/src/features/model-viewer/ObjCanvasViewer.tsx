@@ -287,7 +287,7 @@ export function ObjCanvasViewer({
             onViewerModeChange?.(nextMode);
           }}
         >
-          {currentViewerMode === "finish" ? "仕上げ表示: ON" : "仕上げ表示: OFF"}
+          {currentViewerMode === "finish" ? "效果显示: ON" : "效果显示: OFF"}
         </button>
         <button
           type="button"
@@ -298,7 +298,7 @@ export function ObjCanvasViewer({
             setCurrentShowTranslucent((current) => !current);
           }}
         >
-          {currentShowTranslucent ? "半透明表示: ON" : "半透明表示: OFF"}
+          {currentShowTranslucent ? "半透明显示: ON" : "半透明显示: OFF"}
         </button>
         <button
           type="button"
@@ -311,7 +311,7 @@ export function ObjCanvasViewer({
             onShowDimensionsChange?.(nextShowDimensions);
           }}
         >
-          {currentShowDimensions ? "寸法表示: ON" : "寸法表示: OFF"}
+          {currentShowDimensions ? "尺寸显示: ON" : "尺寸显示: OFF"}
         </button>
       </div>
       <canvas
@@ -363,9 +363,9 @@ export function ObjCanvasViewer({
         }}
       />
       {isMeshLoading ? (
-        <div className="obj-viewer-loading" aria-label="3Dモデルを読み込んでいます">
+        <div className="obj-viewer-loading" aria-label="正在加载3D模型">
           <div className="obj-viewer-loading-card">
-            <strong>3Dモデルを読み込んでいます...</strong>
+            <strong>正在加载3D模型...</strong>
             <div className="chat-message-loading" aria-hidden="true">
               <span />
               <span />
@@ -378,8 +378,8 @@ export function ObjCanvasViewer({
         <div className="obj-viewer-overlay">
           <span>
             {overlayDescription ??
-              `ドラッグで回転 / Shift+ドラッグで移動 / ホイールでズーム${
-                currentViewerMode === "finish" ? " / 材質別 Tri-Planar 仕上げ" : ""
+              `拖拽旋转 / Shift+拖拽平移 / 滚轮缩放${
+                currentViewerMode === "finish" ? " / 按材质 Tri-Planar 效果" : ""
               }`}
           </span>
         </div>

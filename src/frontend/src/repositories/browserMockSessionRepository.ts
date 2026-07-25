@@ -114,8 +114,8 @@ function summarizeParts(parts: Part[], versionNumber: number, hasAssemblySteps: 
     height,
     depth,
     concept: hasAssemblySteps
-      ? `組み立て手順付きモデル v${versionNumber}`
-      : `3Dモデル v${versionNumber}`,
+      ? `含组装步骤的模型 v${versionNumber}`
+      : `3D模型 v${versionNumber}`,
   };
 }
 
@@ -138,7 +138,7 @@ function buildThumbnailUrl(versionNumber: number, concept: string, hasAssemblySt
 }
 
 function createAttachmentPreview(fileName: string) {
-  return createArtworkDataUrl("参考画像", fileName, ["#5f7fc3", "#304d8f", "#94b8ff"]);
+  return createArtworkDataUrl("参考图片", fileName, ["#5f7fc3", "#304d8f", "#94b8ff"]);
 }
 
 function createConceptImage(index: number, prompt: string) {
@@ -149,7 +149,7 @@ function createConceptImage(index: number, prompt: string) {
   ];
 
   return createArtworkDataUrl(
-    `案 ${String(index + 1).padStart(2, "0")}`,
+    `方案 ${String(index + 1).padStart(2, "0")}`,
     prompt,
     palettes[index % palettes.length],
   );
@@ -193,7 +193,7 @@ function createPart(
     partId: String(partId),
     numericId: partId,
     name,
-    role: `${name}を構成する部材`,
+    role: `${name}构成部件`,
     materialType,
     colorCode: "#c78f54",
     meshIds,
@@ -211,15 +211,15 @@ export function createTemplate(versionNumber: number) {
   const templates = [
     {
       parts: [
-        createPart(1, "天板", "アカシア集成材", 1200, 30, 400, 1),
-        createPart(2, "側板", "SPF", 400, 450, 20, 2),
-        createPart(3, "棚板", "SPF", 1100, 20, 300, 1),
+        createPart(1, "桌面", "相思木集成材", 1200, 30, 400, 1),
+        createPart(2, "侧板", "SPF", 400, 450, 20, 2),
+        createPart(3, "搁板", "SPF", 1100, 20, 300, 1),
       ],
       steps: [
         {
           stepNumber: 1,
-          title: "側板を固定する",
-          description: "基準面をそろえて、左右の側板を天板へ固定します。",
+          title: "固定侧板",
+          description: "对齐基准面，将左右侧板固定到桌面上。",
           involvedParts: ["1", "2"],
           completedParts: ["1", "2"],
           visualState: {
@@ -229,8 +229,8 @@ export function createTemplate(versionNumber: number) {
         },
         {
           stepNumber: 2,
-          title: "棚板を取り付ける",
-          description: "中央の棚板を差し込み、全体の水平を確認します。",
+          title: "安装搁板",
+          description: "将中央搁板插入，确认整体水平。",
           involvedParts: ["3"],
           completedParts: ["1", "2", "3"],
           visualState: {
@@ -242,17 +242,17 @@ export function createTemplate(versionNumber: number) {
     },
     {
       parts: [
-        createPart(1, "天板", "オーク集成材", 1100, 30, 420, 1),
-        createPart(2, "左フレーム", "黒皮鉄", 50, 700, 50, 1),
-        createPart(3, "右フレーム", "黒皮鉄", 50, 700, 50, 1),
-        createPart(4, "中棚", "合板", 860, 24, 300, 1),
-        createPart(5, "背面ブレース", "スチールフラットバー", 980, 18, 6, 1),
+        createPart(1, "桌面", "橡木集成材", 1100, 30, 420, 1),
+        createPart(2, "左框架", "黑皮铁", 50, 700, 50, 1),
+        createPart(3, "右框架", "黑皮铁", 50, 700, 50, 1),
+        createPart(4, "中隔板", "胶合板", 860, 24, 300, 1),
+        createPart(5, "背面支撑", "钢扁条", 980, 18, 6, 1),
       ],
       steps: [
         {
           stepNumber: 1,
-          title: "天板と中棚を位置合わせする",
-          description: "天板の下に中棚を配置し、左右の余白を確認します。",
+          title: "桌面与中隔板对位",
+          description: "将中隔板放置在桌面下方，确认左右间距。",
           involvedParts: ["1", "4"],
           completedParts: ["1", "4"],
           visualState: {
@@ -262,8 +262,8 @@ export function createTemplate(versionNumber: number) {
         },
         {
           stepNumber: 2,
-          title: "左右フレームを固定する",
-          description: "左右のフレームを固定し、全体の直角とねじれを確認します。",
+          title: "固定左右框架",
+          description: "固定左右框架，确认整体直角与无扭曲。",
           involvedParts: ["2", "3"],
           completedParts: ["1", "2", "3", "4"],
           visualState: {
@@ -273,8 +273,8 @@ export function createTemplate(versionNumber: number) {
         },
         {
           stepNumber: 3,
-          title: "背面ブレースを取り付ける",
-          description: "背面ブレースを取り付けて、全体の剛性を安定させます。",
+          title: "安装背面支撑",
+          description: "安装背面支撑，确保整体刚性稳定。",
           involvedParts: ["5"],
           completedParts: ["1", "2", "3", "4", "5"],
           visualState: {
@@ -296,45 +296,45 @@ export function createTemplate(versionNumber: number) {
 function createChairTemplate() {
   const template = {
     parts: [
-      createPart(1, "天板", "オーク集成材", 300, 45, 300, 1),
-      createPart(2, "脚1", "アッシュ角材", 35, 420, 35, 1),
-      createPart(3, "脚2", "アッシュ角材", 35, 420, 35, 1),
-      createPart(4, "脚3", "アッシュ角材", 35, 420, 35, 1),
-      createPart(5, "脚4", "アッシュ角材", 35, 420, 35, 1),
-      createPart(6, "貫A", "アッシュ角材", 220, 40, 30, 1),
-      createPart(7, "貫B", "アッシュ角材", 220, 40, 30, 1),
+      createPart(1, "桌面", "橡木集成材", 300, 45, 300, 1),
+      createPart(2, "腿1", "白蜡方材", 35, 420, 35, 1),
+      createPart(3, "腿2", "白蜡方材", 35, 420, 35, 1),
+      createPart(4, "腿3", "白蜡方材", 35, 420, 35, 1),
+      createPart(5, "腿4", "白蜡方材", 35, 420, 35, 1),
+      createPart(6, "横撑A", "白蜡方材", 220, 40, 30, 1),
+      createPart(7, "横撑B", "白蜡方材", 220, 40, 30, 1),
     ],
     steps: [
       {
         stepNumber: 1,
-        title: "脚1と脚2を天板に固定する",
-        description: "天板の裏面を基準にして、前側の脚2本を取り付けます。",
+        title: "将腿1和腿2固定到桌面",
+        description: "以桌面背面为基准，安装前侧两根腿。",
         involvedParts: ["1", "2", "3"],
         completedParts: ["1", "2", "3"],
         visualState: {
-          activeMeshIds: ["天板", "脚1", "脚2"],
+          activeMeshIds: ["桌面", "腿1", "腿2"],
           cameraPosition: { x: 24, y: 160, z: 360 },
         },
       },
       {
         stepNumber: 2,
-        title: "脚3と脚4を追加する",
-        description: "残りの脚2本を固定し、4点で水平が出ていることを確認します。",
+        title: "添加腿3和腿4",
+        description: "固定剩余两根腿，确认四点水平。",
         involvedParts: ["4", "5"],
         completedParts: ["1", "2", "3", "4", "5"],
         visualState: {
-          activeMeshIds: ["天板", "脚1", "脚2", "脚3", "脚4"],
+          activeMeshIds: ["桌面", "腿1", "腿2", "腿3", "腿4"],
           cameraPosition: { x: -20, y: 170, z: 360 },
         },
       },
       {
         stepNumber: 3,
-        title: "貫Aと貫Bで補強する",
-        description: "脚同士をつなぐ貫材を取り付け、座面下の剛性を安定させます。",
+        title: "用横撑A和横撑B加固",
+        description: "安装连接腿部的横撑，稳定座面下方刚性。",
         involvedParts: ["6", "7"],
         completedParts: ["1", "2", "3", "4", "5", "6", "7"],
         visualState: {
-          activeMeshIds: ["天板", "脚1", "脚2", "脚3", "脚4", "貫A", "貫B"],
+          activeMeshIds: ["桌面", "腿1", "腿2", "腿3", "腿4", "横撑A", "横撑B"],
           cameraPosition: { x: 0, y: 180, z: 330 },
         },
       },
@@ -421,8 +421,8 @@ function buildConceptTask(
   const conceptIndex = session.counters.concept++;
 
   return {
-    processingMessage: "イメージ案を生成しています...",
-    resultMessage: "完了しました。",
+    processingMessage: "正在生成概念图...",
+    resultMessage: "已完成。",
     userMessage: createMessage(
       session,
       "user",
@@ -432,8 +432,8 @@ function buildConceptTask(
     assistantMessage: createMessage(
       session,
       "assistant",
-      "イメージ案を生成しました。方向性がよければ、このまま3Dモデル化できます。",
-      [createConceptImage(conceptIndex, content || "家具のデザイン案")],
+      "已生成概念图。如果方向满意，可以直接3D模型化。",
+      [createConceptImage(conceptIndex, content || "家具设计方案")],
       makeTimestamp(1000),
     ),
   };
@@ -448,8 +448,8 @@ function buildModelTask(
   const model = createModelRecord(versionNumber, false);
 
   return {
-    processingMessage: "3Dモデルを生成しています...",
-    resultMessage: "完了しました。",
+    processingMessage: "正在生成3D模型...",
+    resultMessage: "已完成。",
     userMessage: createMessage(
       session,
       "user",
@@ -459,7 +459,7 @@ function buildModelTask(
     assistantMessage: createMessage(
       session,
       "assistant",
-      "3Dモデル案を作成しました。形状と部品構成を確認してください。",
+      "已生成3D模型方案。请确认形状和部件构成。",
       [],
       model.updatedAt,
     ),
@@ -491,8 +491,8 @@ function buildAssemblyTask(
     : createModelRecord(1, true);
 
   return {
-    processingMessage: "組み立て手順を生成しています...",
-    resultMessage: "完了しました。",
+    processingMessage: "正在生成组装步骤...",
+    resultMessage: "已完成。",
     userMessage: createMessage(
       session,
       "user",
@@ -502,7 +502,7 @@ function buildAssemblyTask(
     assistantMessage: createMessage(
       session,
       "assistant",
-      "現在のモデルに組み立て手順を追加しました。",
+      "已为当前模型添加组装步骤。",
       [],
       nextModel.updatedAt,
     ),
@@ -532,9 +532,9 @@ function createTaskPlan(session: StoredSession, content: string, fileNames: stri
   const normalized = content.toLowerCase();
 
   if (
-    content.includes("組み立て") ||
-    content.includes("組立") ||
+    content.includes("组装") ||
     content.includes("手順") ||
+    content.includes("步骤") ||
     content.includes("assembly")
   ) {
     return buildAssemblyTask(session, content, fileNames);
@@ -542,10 +542,12 @@ function createTaskPlan(session: StoredSession, content: string, fileNames: stri
 
   if (
     normalized.includes("3d") ||
-    content.includes("モデル") ||
+    content.includes("模型") ||
+    content.includes("模型") ||
     normalized.includes("obj") ||
-    content.includes("寸法") ||
-    content.includes("設計")
+    content.includes("尺寸") ||
+    content.includes("設計") ||
+    content.includes("设计")
   ) {
     return buildModelTask(session, content, fileNames);
   }
@@ -556,7 +558,7 @@ function createTaskPlan(session: StoredSession, content: string, fileNames: stri
 function ensureTaskCompleted(taskId: string): MockTask {
   const task = tasks.get(taskId);
   if (!task) {
-    throw new Error("タスクが見つかりません。");
+      throw new Error("未找到任务。");
   }
 
   if (task.applied || Date.now() < task.readyAt) {
@@ -616,7 +618,7 @@ export const browserMockSessionRepository: SessionRepository = {
   async getTaskStatus(sessionId, taskId): Promise<TaskStatusResult> {
     const task = tasks.get(taskId);
     if (!task || task.sessionId !== sessionId) {
-      throw new Error("タスクが見つかりません。");
+    throw new Error("未找到任务。");
     }
 
     const resolvedTask = ensureTaskCompleted(taskId);
@@ -662,7 +664,7 @@ export const browserMockSessionRepository: SessionRepository = {
     );
 
     if (!model) {
-      throw new Error("モデルが見つかりません。");
+      throw new Error("未找到模型。");
     }
 
     const modelDetail = toModelDetail(model);
@@ -677,7 +679,7 @@ export const browserMockSessionRepository: SessionRepository = {
     );
 
     if (!model || !model.assemblySteps) {
-      throw new Error("組み立て手順が見つかりません。");
+      throw new Error("未找到组装步骤。");
     }
 
     const assemblyData = toAssemblyData(model);

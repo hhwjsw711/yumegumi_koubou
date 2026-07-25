@@ -21,10 +21,10 @@ export function ModelViewerPanel({
 }: ModelViewerPanelProps) {
   if (!model) {
     return (
-      <SectionCard title="3Dモデル表示" subtitle="最新のモデルをここに表示します">
+      <SectionCard title="3D模型显示" subtitle="最新模型将在此显示">
         <EmptyState
-          title="3Dモデルがありません"
-          description="チャットで3Dモデル作成を指示すると、ここにOBJモデルを表示します。"
+          title="暂无3D模型"
+          description="在聊天中指示创建3D模型后，将在此显示OBJ模型。"
         />
       </SectionCard>
     );
@@ -37,8 +37,8 @@ export function ModelViewerPanel({
 
   return (
     <SectionCard
-      title="3Dモデル表示"
-      subtitle="右側の部品一覧から部品を選ぶと、ビュー上で対象部品を強調表示します"
+      title="3D模型显示"
+      subtitle="从右侧部件列表选择部件，视图上将高亮显示该部件"
     >
       <div className="model-viewer-layout">
         <div className="model-viewer-primary">
@@ -49,8 +49,8 @@ export function ModelViewerPanel({
             partColors={model.parts.map((part) => part.colorCode)}
             highlightMeshIds={highlightedMeshIds}
             dimensions={model.summaryParams}
-            overlayTitle={selectedPart ? `選択中の部品: ${selectedPart.name}` : "3Dモデル"}
-            overlayDescription="ドラッグで回転 / Shift+ドラッグで移動 / ホイールでズーム"
+            overlayTitle={selectedPart ? `选中部件: ${selectedPart.name}` : "3D模型"}
+            overlayDescription="拖拽旋转 / Shift+拖拽平移 / 滚轮缩放"
           />
 
           {selectedPart ? (
@@ -67,7 +67,7 @@ export function ModelViewerPanel({
               </div>
               <dl className="definition-list model-viewer-selection-definition-list">
                 <div>
-                  <dt>材質</dt>
+                  <dt>材质</dt>
                   <dd>{formatMaterialLabel(selectedPart.materialType)}</dd>
                 </div>
                 <div>
@@ -81,7 +81,7 @@ export function ModelViewerPanel({
 
         <aside className="model-viewer-aside">
           <div className="viewer-summary">
-            <h3>部品一覧</h3>
+            <h3>部件列表</h3>
             <div className="part-list model-part-list">
               {model.parts.map((part) => {
                 const isSelected = selectedPart?.partId === part.partId;

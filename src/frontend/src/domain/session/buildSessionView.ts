@@ -11,7 +11,7 @@ type BuildSessionViewOptions = {
 };
 
 function buildDefaultSessionTitle(sessionId: string) {
-  return getReplaySessionTitle(sessionId) ?? `作業セッション ${sessionId.slice(0, 8)}`;
+  return getReplaySessionTitle(sessionId) ?? `作业会话 ${sessionId.slice(0, 8)}`;
 }
 
 function buildSessionTitle(sessionId: string, sessionTitle?: string | null) {
@@ -27,7 +27,7 @@ export function buildSessionView({
   sessionId,
   selectedVersion,
   taskStatus,
-  saveState = "保存済み",
+  saveState = "已保存",
   sessionTitle,
 }: BuildSessionViewOptions): Session {
   return {
