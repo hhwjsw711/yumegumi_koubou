@@ -1,6 +1,6 @@
 const defaultThinkingMessage = "思考中...";
 
-function looksLikeJapanese(text: string) {
+function looksLikeCJK(text: string) {
   return /[\u3040-\u30ff\u3400-\u9fff]/.test(text);
 }
 
@@ -11,7 +11,7 @@ export function localizeTaskProgressMessage(message?: string | null) {
   }
 
   if (
-    looksLikeJapanese(normalized) ||
+    looksLikeCJK(normalized) ||
     /[\u4e00-\u9fff]/.test(normalized)
   ) {
     return normalized;
@@ -41,7 +41,7 @@ export function localizeTaskProgressMessage(message?: string | null) {
     lower.includes("concept") ||
     lower.includes("render")
   ) {
-    return "正在生成概念图...";
+    return "正在生成图像方案...";
   }
 
   if (

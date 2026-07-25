@@ -193,7 +193,7 @@ function createPart(
     partId: String(partId),
     numericId: partId,
     name,
-    role: `${name}构成部件`,
+    role: `${name}组成部件`,
     materialType,
     colorCode: "#c78f54",
     meshIds,
@@ -243,10 +243,10 @@ export function createTemplate(versionNumber: number) {
     {
       parts: [
         createPart(1, "桌面", "橡木集成材", 1100, 30, 420, 1),
-        createPart(2, "左框架", "黑皮铁", 50, 700, 50, 1),
-        createPart(3, "右框架", "黑皮铁", 50, 700, 50, 1),
+        createPart(2, "左框架", "黑皮钢", 50, 700, 50, 1),
+        createPart(3, "右框架", "黑皮钢", 50, 700, 50, 1),
         createPart(4, "中隔板", "胶合板", 860, 24, 300, 1),
-        createPart(5, "背面支撑", "钢扁条", 980, 18, 6, 1),
+        createPart(5, "背面支撑", "扁钢", 980, 18, 6, 1),
       ],
       steps: [
         {
@@ -432,7 +432,7 @@ function buildConceptTask(
     assistantMessage: createMessage(
       session,
       "assistant",
-      "已生成概念图。如果方向满意，可以直接3D模型化。",
+      "已生成概念图。如果方向满意，可以直接生成3D模型。",
       [createConceptImage(conceptIndex, content || "家具设计方案")],
       makeTimestamp(1000),
     ),
@@ -533,6 +533,7 @@ function createTaskPlan(session: StoredSession, content: string, fileNames: stri
 
   if (
     content.includes("组装") ||
+    content.includes("安装") ||
     content.includes("手順") ||
     content.includes("步骤") ||
     content.includes("assembly")
@@ -543,7 +544,7 @@ function createTaskPlan(session: StoredSession, content: string, fileNames: stri
   if (
     normalized.includes("3d") ||
     content.includes("模型") ||
-    content.includes("模型") ||
+    content.includes("建模") ||
     normalized.includes("obj") ||
     content.includes("尺寸") ||
     content.includes("設計") ||

@@ -89,7 +89,7 @@ export function AssemblyPanel({
   return (
     <SectionCard
       title="步骤确认"
-      subtitle="可查看购买材料列表、各工序的3D显示及连接部件。"
+      subtitle="可查看购买材料列表、各步骤的3D视图及连接部件。"
     >
       <div className="assembly-section">
          <h3>购买材料列表</h3>
@@ -184,7 +184,7 @@ export function AssemblyPanel({
                     <div className="assembly-step-viewer part-focus-stage">
                       <EmptyState
                          title="无法显示3D模型"
-                         description="获取模型数据后，可查看此步骤的3D显示。"
+                         description="获取模型数据后，可查看此步骤的3D视图。"
                       />
                     </div>
                   )}

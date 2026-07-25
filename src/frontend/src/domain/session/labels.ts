@@ -16,7 +16,7 @@ export function getModelStatusLabel(status: ModelStatus) {
 export function getSafetyStatusLabel(status: SafetyStatus) {
   switch (status) {
     case "safe":
-      return "已确认";
+      return "安全";
     case "warning":
       return "待确认";
     case "unknown":
@@ -29,9 +29,9 @@ export function getRunStatusLabel(status: RunStatus) {
     case "pending":
       return "等待中";
     case "running":
-      return "执行中";
+      return "运行中";
     case "success":
-      return "完成";
+      return "已完成";
     case "warning":
       return "注意";
     case "error":

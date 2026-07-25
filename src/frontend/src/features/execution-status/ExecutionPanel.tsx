@@ -13,29 +13,19 @@ type PhaseItem = {
 
 function resolvePhaseStatus(agentRuns: AgentRun[]): PhaseItem[] {
   const labels = [
-    "要件整理",
-    "イメージ案生成",
-    "3D モデル生成",
-    "部品抽出",
-    "安全性確認",
-    "手順生成",
-    "購買候補取得",
+    "需求整理",
+    "效果图生成",
+    "3D模型生成",
+    "部件提取",
+    "安全确认",
+    "步骤生成",
+    "采购候选获取",
   ];
-
-  const phaseDisplayLabels: Record<string, string> = {
-    "要件整理": "需求整理",
-    "イメージ案生成": "效果图生成",
-    "3D モデル生成": "3D模型生成",
-    "部品抽出": "部件提取",
-    "安全性確認": "安全确认",
-    "手順生成": "步骤生成",
-    "購買候補取得": "采购候选获取",
-  };
 
   return labels.map((label) => {
     const matched = agentRuns.find((run) => {
-      if (label === "手順生成") {
-        return run.label.includes("手順");
+      if (label === "步骤生成") {
+        return run.label.includes("步骤") || run.label.includes("手順");
       }
       return run.label.includes(label);
     });
@@ -59,7 +49,7 @@ export function ExecutionPanel({ agentRuns }: ExecutionPanelProps) {
         {phases.map((phase) => (
           <div key={phase.label} className={`phase-pill phase-pill-${phase.status}`}>
             <span className="phase-dot" />
-            <span>{phaseDisplayLabels[phase.label] ?? phase.label}</span>
+            <span>{phase.label}</span>
           </div>
         ))}
       </div>
@@ -70,7 +60,7 @@ export function ExecutionPanel({ agentRuns }: ExecutionPanelProps) {
               <div>
                 <strong>{run.label}</strong>
                 <p>
-                  {run.agent} ・ {run.summary}
+                  {run.agent} · {run.summary}
                 </p>
               </div>
               <div className="run-summary-meta">

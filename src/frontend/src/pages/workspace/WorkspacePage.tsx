@@ -300,7 +300,7 @@ function normalizeStatusText(text?: string | null) {
   return stripMarkdownFormatting(text ?? "").replace(/\s+/g, " ").trim();
 }
 
-function looksLikeShortJapaneseStatus(text?: string | null) {
+function looksLikeShortCJKStatus(text?: string | null) {
   const normalized = normalizeStatusText(text);
   if (!normalized) {
     return false;
@@ -316,7 +316,7 @@ function looksLikeShortJapaneseStatus(text?: string | null) {
 function inferRunTaskKindFromText(text: string): RunTaskKind {
   const normalized = normalizeStatusText(text).toLowerCase();
 
-  if (/组装|步骤|说明书|assembly|manual|instruction|step/.test(normalized)) {
+  if (/组装|安装|装配|步骤|说明书|assembly|manual|instruction|step/.test(normalized)) {
     return "assembly";
   }
 
@@ -324,7 +324,7 @@ function inferRunTaskKindFromText(text: string): RunTaskKind {
     return "model";
   }
 
-  if (/图像|图片|image|concept|render/.test(normalized)) {
+  if (/图像|图片|效果图|image|concept|render/.test(normalized)) {
     return "image";
   }
 
@@ -378,12 +378,12 @@ function getRunCompletedDetail(kind: RunTaskKind) {
 }
 
 function getRunProgressDetail(task: TaskStatusResult, kind: RunTaskKind) {
-  if (looksLikeShortJapaneseStatus(task.message)) {
+  if (looksLikeShortCJKStatus(task.message)) {
     return normalizeStatusText(task.message);
   }
 
   const localized = normalizeStatusText(localizeTaskProgressMessage(task.message));
-  if (looksLikeShortJapaneseStatus(localized)) {
+  if (looksLikeShortCJKStatus(localized)) {
     return localized;
   }
 
@@ -413,7 +413,7 @@ function buildRunPresentation(task: TaskStatusResult, fallbackSummary: string) {
   return {
     label: getRunLabel(kind),
     summary: getRunCompletedSummary(kind),
-    detail: looksLikeShortJapaneseStatus(task.message)
+    detail: looksLikeShortCJKStatus(task.message)
       ? normalizeStatusText(task.message)
       : getRunCompletedDetail(kind),
   };
@@ -431,16 +431,6 @@ function createRun(taskId: string, summary: string): AgentRun {
     startedAt,
     summary: getRunProgressSummary(kind),
     detail: getRunProgressSummary(kind),
-  };
-
-  return {
-    id: taskId,
-    label: "后端处理",
-    agent: "API模拟",
-    status: "running",
-    startedAt,
-    summary,
-    detail: "已接受任务。正在确认状态直到完成。",
   };
 }
 
@@ -468,36 +458,6 @@ function updateRun(
       summary: presentation.summary,
       detail: presentation.detail,
       endedAt: task.status === "processing" ? undefined : formatClockTime(new Date()),
-    },
-    ...currentRuns.filter((run) => run.id !== taskId),
-  ];
-
-  const nextStatus: AgentRun["status"] =
-    task.status === "completed"
-      ? "success"
-      : task.status === "failed"
-        ? "error"
-        : "running";
-  const nextSummary =
-    task.status === "failed"
-      ? getTaskFailureMessage(task)
-      : task.result?.response?.content ?? task.message ?? fallbackSummary;
-  const nextDetail =
-    task.status === "failed"
-      ? getTaskFailureMessage(task)
-      : task.message ?? "处理中...";
-
-  const nextRun =
-    currentRuns.find((run) => run.id === taskId) ?? createRun(taskId, fallbackSummary);
-
-  return [
-    {
-      ...nextRun,
-      status: nextStatus,
-      summary: nextSummary,
-      detail: nextDetail,
-      endedAt:
-        task.status === "processing" ? undefined : formatClockTime(new Date()),
     },
     ...currentRuns.filter((run) => run.id !== taskId),
   ];

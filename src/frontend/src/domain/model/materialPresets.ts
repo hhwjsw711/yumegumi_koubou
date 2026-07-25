@@ -144,8 +144,11 @@ const materialAliasMap = new Map<string, MaterialPreset>([
   ["橡木集成材", "wood"],
   ["白蜡方材", "wood_pine_wood"],
   ["黑皮铁", "metal_steel"],
-  ["钢扁条", "metal_steel"],
+  ["黑皮钢", "metal_steel"],
+  ["扁钢", "metal_steel"],
+  ["扁钢", "metal_steel"],
   ["胶合板", "wood_plywood"],
+  ["实木", "wood"],
 ]);
 
 function resolveSpecificMaterialPreset(normalized: string) {
@@ -289,7 +292,7 @@ export function normalizeMaterialPreset(value?: string | null): MaterialPreset {
   if (includesMaterialToken(normalized, ["mdf", "mdf材", "particleboard", "パーティクルボード", "刨花板", "osb"])) {
     return "wood_mdf";
   }
-  if (includesMaterialToken(normalized, ["steel", "iron", "スチール", "铁", "钢材", "ステンレス"])) {
+  if (includesMaterialToken(normalized, ["steel", "iron", "スチール", "铁", "钢材", "黑皮钢", "扁钢", "ステンレス"])) {
     return "metal_steel";
   }
   if (includesMaterialToken(normalized, ["aluminum", "aluminium", "アルミ", "铝材"])) {

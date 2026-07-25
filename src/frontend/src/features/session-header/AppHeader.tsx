@@ -262,7 +262,7 @@ export function AppHeader({
                 className="header-menu-action"
                 onClick={handleDownloadDebugLog}
               >
-                 <span>调试日志输出</span>
+                 <span>导出调试日志</span>
               </button>
             </div>
             {isHistoryExpanded ? (
@@ -307,7 +307,7 @@ export function AppHeader({
                         <button
                           type="button"
                           className="history-popover-remove-button"
-                          aria-label={`${entry.title} 从历史中移除`}
+                          aria-label={`移除 ${entry.title}`}
                           onClick={() => {
                             removeSessionHistory(entry.sessionId);
                             setHistoryEntries(getSessionHistory());
@@ -397,7 +397,7 @@ export function AppHeader({
             disabled={!canExportPdf || isExportingPdf}
             onClick={onExportPdf}
           >
-            {isExportingPdf ? "PDF导出中..." : "导出步骤书PDF"}
+            {isExportingPdf ? "PDF导出中..." : "导出组装说明书PDF"}
           </button>
         </div>
       </header>

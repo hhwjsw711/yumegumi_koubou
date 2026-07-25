@@ -161,7 +161,7 @@ export function PromptComposer({ onSend, disabled, embedded }: PromptComposerPro
         <textarea
           ref={textareaRef}
           className="prompt-textarea chat-prompt-textarea"
-          placeholder="请写下您想制作的家具需求。"
+          placeholder="请写下你想制作的家具需求。"
           value={text}
           onChange={(event) => setText(event.target.value)}
           onInput={() => syncTextareaHeight()}

@@ -333,7 +333,7 @@ function mapPart(part: ApiPart, index: number, total: number): Part {
     partId: String(part.part_id),
     numericId: part.part_id,
     name: part.name,
-    role: `${part.name}构成部件`,
+    role: `${part.name}组成部件`,
     materialType: part.material,
     colorCode,
     meshIds: meshIds.length > 0 ? meshIds : [part.name],
